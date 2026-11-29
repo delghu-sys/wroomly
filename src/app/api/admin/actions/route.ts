@@ -125,6 +125,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Update failed' }, { status: 500 })
     }
 
+    // Suspending someone takes their live listings down with them, so a
+    // suspension never leaves a scam listing up. Archived (reversible); a
+    // reinstatement does not republish them, the host does that.
+    if (body.action === 'suspend') {
+      const { data: taken } = await service
+        .from('listings')
+        .update({ status: 'archived' })
+        .eq('supplier_id', body.userId)
+        .in('status', ['active', 'pending_review'])
+        .select('id')
+      for (const l of taken ?? []) {
+        await service.from('admin_actions').insert({
+          admin_id: user.id,
+          target_type: 'listing',
+          target_id: l.id,
+          action: 'reject_listing',
+          notes: 'Host suspended',
+        })
+      }
+    }
+
     await service.from('admin_actions').insert({
       admin_id: user.id,
       target_type: 'user',

@@ -1,4 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
+import { suspendedIds } from '@/lib/moderation/suspension'
 import type { Metadata } from 'next'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import type { Message, InquiryStatus } from '@/types/database'
@@ -86,6 +87,8 @@ export default async function ConversationPage({
   if (conv.supplier_id !== user.id && conv.consumer_id !== user.id) {
     notFound()
   }
+  const otherPartyId = conv.supplier_id === user.id ? conv.consumer_id : conv.supplier_id
+  const otherSuspended = (await suspendedIds([otherPartyId])).size > 0
 
   // Inquiry, messages, and paid status are independent — fan them out.
   const [inquiryRes, messagesRes, paidRes] = await Promise.all([
@@ -220,7 +223,8 @@ export default async function ConversationPage({
           currentUserId={user.id}
           hasPaid={hasPaid}
           supplierPayoutReady={supplierPayoutReady}
-          otherContact={otherContact}
+          otherContact={otherSuspended ? null : otherContact}
+          otherSuspended={otherSuspended}
         />
       }
     />
