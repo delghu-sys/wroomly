@@ -18,6 +18,7 @@ import { dispatchInstantForListing } from '@/lib/match/dispatch'
  * Body shape:
  *   { kind: 'user', userId, action }                 // verify | suspend | unsuspend | promote_admin | demote_admin
  *   { kind: 'listing', listingId, action, notes? }   // approve | reject (notes required when rejecting)
+ *   { kind: 'report', reportId, status, notes? }     // open | resolved | dismissed
  */
 
 const userActionSchema = z.object({
@@ -39,9 +40,17 @@ const listingActionSchema = z.object({
   notes: z.string().max(500).optional(),
 })
 
+const reportActionSchema = z.object({
+  kind: z.literal('report'),
+  reportId: z.string().uuid(),
+  status: z.enum(['open', 'resolved', 'dismissed']),
+  notes: z.string().max(500).optional(),
+})
+
 const bodySchema = z.discriminatedUnion('kind', [
   userActionSchema,
   listingActionSchema,
+  reportActionSchema,
 ])
 
 export async function POST(request: Request) {
@@ -132,6 +141,25 @@ export async function POST(request: Request) {
                 : 'demote_admin',
     })
 
+    return NextResponse.json({ ok: true })
+  }
+
+  if (body.kind === 'report') {
+    const { error } = await service
+      .from('reports')
+      .update({ status: body.status })
+      .eq('id', body.reportId)
+    if (error) {
+      console.error('admin report mutation failed:', error)
+      return NextResponse.json({ error: 'Update failed' }, { status: 500 })
+    }
+    await service.from('admin_actions').insert({
+      admin_id: user.id,
+      target_type: 'report',
+      target_id: body.reportId,
+      action: `report_${body.status}`,
+      notes: body.notes ?? null,
+    })
     return NextResponse.json({ ok: true })
   }
 
