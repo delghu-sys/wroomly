@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { suspendedIds } from '@/lib/moderation/suspension'
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import type {
@@ -77,6 +78,7 @@ export default async function UserProfilePage({
     .single()
 
   if (!user) notFound()
+  if ((await suspendedIds([id])).size > 0) notFound()
   const u = user as User
 
   const [photosRes, reviewsRes, listingsRes] = await Promise.all([

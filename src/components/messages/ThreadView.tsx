@@ -77,6 +77,8 @@ interface ThreadViewProps {
     email: string | null
     phone: string | null
   } | null
+  /** The other person's account was suspended by Wroomly: warn, and stop new messages. */
+  otherSuspended?: boolean
 }
 
 const QUICK_PROMPTS = [
@@ -97,6 +99,7 @@ export function ThreadView({
   hasPaid,
   supplierPayoutReady,
   otherContact,
+  otherSuspended = false,
 }: ThreadViewProps) {
   const router = useRouter()
   const [messages, setMessages] = useState<Message[]>(initialMessages)
@@ -436,11 +439,22 @@ export function ThreadView({
         )}
       </div>
 
-      {/* Input */}
-      <MessageInput
-        onSend={handleSend}
-        quickPrompts={messages.length < 3 ? QUICK_PROMPTS : undefined}
-      />
+      {/* Input. Closed when the other account is suspended: the database
+          refuses the insert anyway (migration 050), this says why. */}
+      {otherSuspended ? (
+        <div role="alert" className="relative border-t border-[oklch(0.85_0.10_25)] bg-[oklch(0.97_0.04_25)] px-5 py-4 text-[14px] text-[oklch(0.40_0.14_25)]">
+          <p className="font-semibold">Wroomly suspended this account.</p>
+          <p className="mt-1">
+            This conversation is closed. Don&rsquo;t send this person money, a deposit or personal documents, and don&rsquo;t continue the
+            conversation by email, text or another app. If you already did, email support@wroomly.app.
+          </p>
+        </div>
+      ) : (
+        <MessageInput
+          onSend={handleSend}
+          quickPrompts={messages.length < 3 ? QUICK_PROMPTS : undefined}
+        />
+      )}
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { suspendedIds } from '@/lib/moderation/suspension'
 import { clampMeta, clampTitle } from '@/lib/seo/meta'
 import type { Metadata } from 'next'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
@@ -228,6 +229,11 @@ export default async function ListingDetailPage({
   const PUBLIC_STATUSES = ['active', 'rented', 'swapped']
   const isPubliclyVisible = PUBLIC_STATUSES.includes(l.status)
   if (!isPubliclyVisible && !isOwner && !hasPaid) {
+    notFound()
+  }
+  // A suspended host's listings disappear for everyone else at once, even
+  // before (or without) the listing itself being archived.
+  if (!isOwner && (await suspendedIds([l.supplier_id])).size > 0) {
     notFound()
   }
 
