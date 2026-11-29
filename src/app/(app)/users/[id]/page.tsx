@@ -28,6 +28,11 @@ export async function generateMetadata({
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
+  // A suspended account's name must not leak through the tab title or
+  // link previews either (the page body already 404s).
+  if ((await suspendedIds([id])).size > 0) {
+    return { title: 'Profile not found', robots: { index: false, follow: false } }
+  }
   const supabase = await createClient()
   const { data } = await supabase
     .from('users')
