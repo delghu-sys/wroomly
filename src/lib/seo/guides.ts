@@ -550,20 +550,21 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Sublet, sublease, relet, lease takeover, assignment. People use them interchangeably; they mean legally different things. Here is who's on the lease, who holds the risk, and which to pick.",
     published: '2026-07-07',
-    updated: '2026-09-03',
-    readingMinutes: 6,
+    updated: '2026-11-30',
+    readingMinutes: 7,
     sections: [
       {
-        heading: 'The terms, and which ones mean the same thing',
+        heading: 'What is the difference between a sublet, a relet and a lease takeover?',
         paragraphs: [
+          "A sublet keeps you off the lease: the original tenant stays on it and rents the place to you. A relet, also called a lease takeover or assignment, puts you on the lease in the original tenant's place, with the landlord's approval. Sublet for a summer or one semester. Relet if you want the apartment through the end of the lease or longer.",
           "Half the confusion is vocabulary: several of these words are synonyms, and a few are genuinely different arrangements. Sort the synonyms first and the rest is easy.",
-          "Sublet, sublease, subletting, and subleasing all describe the same thing: the original tenant stays on the lease and rents the place to you for a period. “Underlet” is an older legal word for the same arrangement. Relet and re-let (and reletting) are the words Ann Arbor landlords and students use for a lease takeover: you replace the original tenant on the lease. Lease takeover, lease assignment, and lease transfer are all names for that same takeover. So there are really only two arrangements underneath a dozen words.",
+          "Sublet, sublease, subletting, and subleasing all describe the same thing: the original tenant stays on the lease and rents the place to you for a period. “Underlet” is an older legal word for the same arrangement. Relet and re-let (and reletting) are the words Ann Arbor landlords and students use for a lease takeover. Lease takeover, lease assignment, and lease transfer are all names for that same takeover. So there are really only two arrangements underneath a dozen words.",
         ],
       },
       {
         heading: 'The two arrangements, side by side',
         paragraphs: [
-          "A sublet (sublease) keeps the original tenant on the hook; a relet (lease takeover, assignment, transfer) moves you onto the lease in their place. Everything else follows from that one difference:",
+          "A sublet (sublease) keeps the original tenant on the hook. A relet (lease takeover, assignment, transfer) moves you onto the lease in their place. Everything else follows from that one difference:",
         ],
         table: {
           caption:
@@ -575,35 +576,61 @@ export const GUIDES: Guide[] = [
           ],
           rows: [
             ['Who is on the lease', 'Original tenant stays on it', 'You replace them on it'],
-            ['Who holds the risk', 'The original tenant', 'You'],
+            ['Who you pay', 'The original tenant', 'The landlord'],
+            ['Who holds the risk', 'The original tenant answers to the landlord', 'You, once the landlord signs off'],
             ['Landlord approval', 'Usually required, in writing', 'Always required'],
             ['Your deposit', 'Held by the original tenant', 'Held by the landlord'],
             ['Relationship with landlord', 'Indirect, through the tenant', 'Direct, you are the tenant'],
+            ['Does the original tenant walk away?', 'No, they stay responsible', 'Only if the landlord releases them in writing'],
             ['Best for', 'A summer or one semester', 'Staying to lease-end or longer'],
           ],
         },
       },
       {
-        heading: 'Who holds the risk',
+        heading: 'Who holds the risk?',
         paragraphs: [
-          "In a sublet, the original tenant carries the risk in both directions: if you damage the place, the landlord comes after them; if they stop forwarding your rent to the landlord, the problem lands on the unit anyway. That is why a written sublease agreement and traceable payments matter so much.",
-          "In a relet, risk transfers cleanly to you: your name, your deposit, your relationship with the landlord. That is better for long stays, and it is why landlords usually charge a fee and vet you like any new applicant.",
+          "In a sublet, the original tenant carries the risk in both directions. If you damage the place, the landlord comes after them. If you stop paying, they still owe the landlord the rent. U-M Student Legal Services puts it plainly: subleasing does not release the original tenant from liability to the landlord for the subtenant's acts. That is why a written sublease agreement and traceable payments matter so much.",
+          "In a relet, risk moves to you: your name, your deposit, your relationship with the landlord. That is better for long stays, and it is why landlords usually vet you like any new applicant and often charge a fee.",
+          "One catch for the person leaving: a relet only frees you when the landlord agrees to it. Until the landlord signs something that releases you from the old lease, assume you could still be asked about unpaid rent. Get the release in writing.",
         ],
       },
       {
-        heading: 'Which one fits your situation',
+        heading: 'Which one fits your situation?',
         paragraphs: ['A quick decision rule:'],
         bullets: [
-          'Staying a summer or one semester → sublet (flexible, fast, no lease transfer)',
-          'Staying through the end of the lease or longer → relet / takeover (clean, direct)',
-          "Landlord won't approve assignments → sublet with written landlord consent",
-          'You want the unit again next year → relet, then renew directly',
+          'Staying a summer or one semester: sublet. It is flexible, fast, and needs no lease transfer.',
+          'Staying through the end of the lease or longer: relet. It is clean and direct.',
+          "Landlord won't approve assignments: sublet with written landlord consent.",
+          'You want the unit again next year: relet, then renew directly with the landlord.',
+          'You are the one leaving for good: ask for a relet with a written release, because a sublet leaves you responsible.',
+        ],
+      },
+      {
+        heading: 'What does each one look like in a real Ann Arbor lease?',
+        paragraphs: [
+          "Say a twelve month lease runs from September to August and you are leaving in May. If someone wants the room only for May through August, that is a sublet. You stay on the lease, they pay you, and you pay the landlord. If someone wants to take over in January and keep the place for the rest of the lease and maybe renew, that is a relet. The landlord screens them, they sign, and rent goes straight to the landlord.",
+          "Most of the time the lease itself decides which door is open. Some Ann Arbor leases allow subletting with written approval and say nothing about assignment. Others do the reverse. Read the clause, then ask the leasing office which route it will sign.",
+        ],
+      },
+      {
+        heading: 'What if your landlord says no?',
+        paragraphs: [
+          "Whether subleasing is allowed, and under what rules, is the landlord's decision, and Michigan Legal Help notes that changes to a lease generally have to be agreed to by both sides in writing. So a no from the landlord is a real no. Ask what the objection is. Some landlords refuse an assignment but accept a sublet, or approve a specific person after screening.",
+          "Do not hand over keys on a verbal yes. If you sublet against your lease, the landlord can treat it as a lease violation, and you are the one on the lease. For anything that turns on what your lease means, ask the landlord, the city, or a lawyer. U-M Student Legal Services can answer questions from students.",
+        ],
+      },
+      {
+        heading: 'What if you share the lease with roommates?',
+        paragraphs: [
+          "On a joint lease, everyone signed for the whole rent. U-M Student Legal Services notes that your lease may require your roommates' consent to a sublease, and even where it does not, ask anyway. Whoever moves in shares your kitchen and bathroom, and if they stop paying, the whole apartment feels it.",
+          "On an individual lease you rent your own bedroom and the arrangement mostly involves you and the landlord. The guide on individual and joint leases explains how to tell which one you signed.",
         ],
       },
       {
         heading: 'Paperwork either way',
         paragraphs: [
-          "Whichever route: get it in writing. A sublet needs a sublease agreement (dates, rent, deposit, utilities, condition) plus the landlord's written consent. A relet needs the landlord's assignment paperwork. On Wroomly, a blue check shows which side has verified as a UMich student, which takes most of the guesswork out of who you are dealing with. The paperwork removes the rest.",
+          "Whichever route: get it in writing. A sublet needs a sublease agreement (dates, rent, deposit, utilities, condition) plus the landlord's written consent. A relet needs the landlord's assignment paperwork, ideally with a release for the person leaving.",
+          "Before money moves, look at the place or video call it, and pay in a way you can trace. The FTC warns against anyone who insists on wire transfers, gift cards or cryptocurrency, because that money is usually gone for good. On Wroomly, a blue check shows which side has verified as a UMich student, which takes most of the guesswork out of who you are dealing with. The paperwork removes the rest.",
         ],
       },
     ],
@@ -612,27 +639,34 @@ export const GUIDES: Guide[] = [
       { label: 'Security deposits', href: '/guides/security-deposits-ann-arbor-sublets' },
       { label: 'Housing timeline', href: '/guides/umich-off-campus-housing-timeline' },
       { label: 'Individual vs joint lease', href: '/guides/individual-lease-vs-joint-lease-ann-arbor' },
+      { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
+      { label: 'Sublet your room while roommates stay', href: '/guides/sublet-your-room-with-roommates-staying' },
+      { label: 'Summer sublets in Ann Arbor', href: '/guides/summer-sublets-in-ann-arbor-student-guide' },
+      { label: 'Browse current sublets', href: '/listings' },
+      { label: 'U-M Student Legal Services tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
+      { label: 'Michigan Legal Help on landlord rights and responsibilities', href: 'https://michiganlegalhelp.org/node/14996' },
+      { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
     faqs: [
       {
         question: 'What is the difference between a sublet and a relet?',
         answer:
-          'In a sublet, the original tenant stays on the lease and rents the unit to you; they remain responsible to the landlord. In a relet (also called a lease takeover or assignment), you replace them on the lease entirely with landlord approval, becoming the landlord’s direct tenant with your own deposit and obligations.',
+          "In a sublet, the original tenant stays on the lease and rents the unit to you, and they remain responsible to the landlord. In a relet, also called a lease takeover or assignment, you replace them on the lease with landlord approval and become the landlord's direct tenant, with your own deposit and obligations.",
       },
       {
         question: 'Is subletting the same as subleasing?',
         answer:
-          'Yes. Sublet, sublease, subletting, and subleasing are the same arrangement: the original tenant stays on the lease and rents the place to you for a set period while remaining responsible to the landlord. The words are used interchangeably; there is no legal difference between them.',
+          'Yes. Sublet, sublease, subletting, and subleasing are the same arrangement: the original tenant stays on the lease and rents the place to you for a set period while remaining responsible to the landlord. The words are used interchangeably, so there is no legal difference between them.',
       },
       {
         question: 'What does “relet” mean?',
         answer:
-          'To relet (or re-let) an apartment means to hand your lease to someone who takes your place on it, with the landlord’s approval. In Ann Arbor, “relet” is the common word for a lease takeover or assignment: the new person becomes the landlord’s tenant, and you come off the lease entirely.',
+          "To relet, or re-let, an apartment means to hand your lease to someone who takes your place on it, with the landlord's approval. In Ann Arbor, relet is the common word for a lease takeover or assignment. The new person becomes the landlord's tenant, and you come off the lease once the landlord releases you.",
       },
       {
         question: 'What is a lease takeover?',
         answer:
-          'A lease takeover, also called a lease assignment or transfer, is when a new tenant fully replaces the original one on the lease. The landlord approves the new person, who then holds the lease, the deposit, and the obligations directly. It is the same thing Ann Arbor students mean by a relet.',
+          'A lease takeover, also called a lease assignment or transfer, is when a new tenant replaces the original one on the lease. The landlord approves the new person, who then holds the lease, the deposit, and the obligations directly. It is the same thing Ann Arbor students mean by a relet.',
       },
       {
         question: 'Sublease vs lease takeover: which is better?',
@@ -642,7 +676,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is a lease transfer the same as a sublet?',
         answer:
-          'No. A lease transfer (lease takeover or assignment) moves you onto the lease in place of the original tenant, so you become the landlord’s direct tenant. A sublet keeps the original tenant on the lease; you pay them and they stay responsible to the landlord. A transfer changes who holds the lease; a sublet does not.',
+          "No. A lease transfer, also called a takeover or assignment, moves you onto the lease in place of the original tenant, so you become the landlord's direct tenant. A sublet keeps the original tenant on the lease: you pay them and they stay responsible to the landlord. A transfer changes who holds the lease. A sublet does not.",
+      },
+      {
+        question: 'Am I still responsible after someone takes over my lease?',
+        answer:
+          'Possibly, until the landlord releases you in writing. A takeover only changes who is on the lease if the landlord agrees to it, so ask for a signed release or a new lease in the new tenant\'s name. Without that paper, assume the landlord could still look to you for unpaid rent.',
       },
       {
         question: 'Is a sublet or a relet better for a summer stay?',
