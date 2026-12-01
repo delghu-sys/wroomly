@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import type { MenuSection } from '@/lib/nav/site-menu'
@@ -47,8 +48,13 @@ function SiteMenuPanel({ sections, onClose, onSignOut }: Omit<SiteMenuProps, 'op
 
   return (
     <>
-      {/* Outside-click catcher, below the header. Transparent on purpose. */}
-      <div className="fixed inset-x-0 top-16 bottom-0 z-40" aria-hidden onClick={onClose} />
+      {/* Outside-click catcher, below the header. Transparent on purpose.
+          Portaled to <body>: the header animates its backdrop-filter (frosted
+          glass) away when the menu opens, and an ancestor with a
+          backdrop-filter becomes the containing block for position: fixed,
+          which shrank this catcher to the 64px header (height 0) while the
+          transition ran, so outside clicks hit the page instead. */}
+      {createPortal(<div className="fixed inset-x-0 top-16 bottom-0 z-40" aria-hidden onClick={onClose} />, document.body)}
       <nav
         id="site-menu"
         aria-label="Site menu"
