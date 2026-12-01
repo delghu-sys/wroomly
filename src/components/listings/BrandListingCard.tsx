@@ -42,7 +42,7 @@ interface BrandListingCardProps {
 export function BrandListingCard({
   listing,
   isFavorited = false,
-  userId = null,
+  userId,
   supplierRating,
   priorityImage = false,
 }: BrandListingCardProps) {

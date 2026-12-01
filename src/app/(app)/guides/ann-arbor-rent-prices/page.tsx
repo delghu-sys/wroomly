@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { fetchRentSample } from '@/lib/seo/fetch-listings'
+import { fetchRentSample, listingDataAsOf } from '@/lib/seo/fetch-listings'
 import { computeAvailability } from '@/lib/seo/rent-stats'
 import { NEIGHBORHOOD_CONTENT } from '@/lib/seo/neighborhoods'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -74,7 +74,8 @@ export default async function RentPricesPage() {
   const furnishedMedian = furnished.length >= MIN_SAMPLE ? median(furnished.map(r => r.price_per_month!)) : null
   const unfurnishedMedian = unfurnished.length >= MIN_SAMPLE ? median(unfurnished.map(r => r.price_per_month!)) : null
 
-  const today = new Date().toISOString().slice(0, 10)
+  const asOfISO = await listingDataAsOf()
+  const today = asOfISO.slice(0, 10)
 
   const faqs = [
     ...(overall
@@ -117,7 +118,7 @@ export default async function RentPricesPage() {
           rentDatasetJsonLd({
             listingCount: priced.length,
             medianCents: overall,
-            computedISO: new Date().toISOString(),
+            computedISO: asOfISO,
           }),
         ]}
       />
@@ -150,7 +151,7 @@ export default async function RentPricesPage() {
           </p>
           <p className="mt-6 text-[13px] text-white/55">
             Computed {today} from {priced.length} active listing
-            {priced.length === 1 ? '' : 's'}. Refreshes on every visit.
+            {priced.length === 1 ? '' : 's'}. Updates whenever listings change.
           </p>
         </div>
       </header>

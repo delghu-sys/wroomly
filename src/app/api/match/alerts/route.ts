@@ -6,8 +6,6 @@ import { sendEmail } from '@/lib/email/send'
 import { matchWelcomeEmail, unsubscribeUrl } from '@/lib/email/match-template'
 import { allowMatchRequest, ALERT_LIMITS } from '@/lib/match/rate-limit'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
 
 /**
  * POST /api/match/alerts

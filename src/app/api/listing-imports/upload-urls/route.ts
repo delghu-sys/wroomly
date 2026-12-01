@@ -3,7 +3,6 @@ import { createServiceClient } from '@/lib/supabase/server'
 import { uploadRequestSchema } from '@/lib/listing-import/schema'
 import { createSignedUploadTargets, UploadError } from '@/lib/listing-import/uploads'
 
-export const runtime = 'nodejs'
 
 // Rate limits live HERE (row creation), not on /finish: every import attempt
 // creates exactly one pending row, and /finish only runs once per row (atomic

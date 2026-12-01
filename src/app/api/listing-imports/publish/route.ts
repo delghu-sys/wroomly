@@ -10,7 +10,6 @@ import { dispatchInstantForListing } from '@/lib/match/dispatch'
 import { classifyNeighborhood } from '@/lib/neighborhoods-geo'
 import { z } from 'zod'
 
-export const runtime = 'nodejs'
 
 const bodySchema = z.object({
   token: z.string().min(1),

@@ -17,9 +17,8 @@ import { GUIDES } from '@/lib/seo/guides'
  * the static file into one.
  */
 
-// Reads live listings, so it can't be statically rendered. The CDN header
-// below keeps it to roughly one recompute an hour.
-export const dynamic = 'force-dynamic'
+// Built from the cached rent figures (computeRentStats), which a listing
+// change expires at once; the CDN header below adds an hour of edge caching.
 
 export async function GET() {
   const s = await computeRentStats()
@@ -54,7 +53,7 @@ export async function GET() {
           '',
         ]
       : []),
-    'Full breakdown, recomputed on every visit: https://wroomly.app/guides/ann-arbor-rent-prices',
+    'Full breakdown, updated whenever listings change: https://wroomly.app/guides/ann-arbor-rent-prices',
   ].join('\n')
 
   const bySlug = new Map(s.byNeighborhood.map(b => [b.label, b]))

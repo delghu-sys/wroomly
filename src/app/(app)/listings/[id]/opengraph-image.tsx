@@ -8,7 +8,6 @@ import { getListingImageUrl } from '@/lib/utils/listing'
 // shared in a GroupMe / iMessage / Instagram DM, which is a real
 // discovery channel for a student product.
 
-export const runtime = 'nodejs'
 export const alt = 'Wroomly listing'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'

@@ -3,8 +3,6 @@ import { z } from 'zod'
 import { getAlertByToken, updateAlertByToken } from '@/lib/match/alerts'
 import { humanizeProfile, normalizeProfile, resolveProfile } from '@/lib/match/profile'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
 
 /**
  * GET  /api/match/alerts/[token]  — fetch the alert behind a manage token.

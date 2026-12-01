@@ -7,6 +7,14 @@ import { EditListingForm } from '@/components/listings/EditListingForm'
 import { ArrowLeft } from 'lucide-react'
 import type { Listing } from '@/types/database'
 
+// Private, per-user page: nothing is prerendered for real ids. This single
+// placeholder only lets the shared layout (header, footer) be built ahead of
+// time; real ids render on request, as before.
+export function generateStaticParams() {
+  return [{ id: '_' }]
+}
+
+
 export const metadata: Metadata = { title: 'Edit listing' }
 
 export default async function EditListingPage({

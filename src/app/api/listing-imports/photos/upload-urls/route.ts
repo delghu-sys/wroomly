@@ -6,7 +6,6 @@ import { ensureClaimedBy } from '@/lib/listing-import/claim-guard'
 import { UPLOAD_LIMITS } from '@/lib/listing-import/schema'
 import { createSignedUploadTargets, UploadError } from '@/lib/listing-import/uploads'
 
-export const runtime = 'nodejs'
 
 // Review-time photos become PUBLIC listing photos at publish — images only.
 const IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp'] as const

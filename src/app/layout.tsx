@@ -86,8 +86,20 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${display.variable} h-full antialiased`}
+      // The auth hint script below sets data-auth before React hydrates.
+      suppressHydrationWarning
     >
       <head>
+        {/* Auth hint: cached pages are the same for everyone, so the header
+            arrives a moment after the page. Before first paint, mark whether a
+            Supabase session cookie exists, so the waiting header can show the
+            right thing (see .auth-hint-* in globals.css). It only reads whether
+            the cookie is there; the real check still happens on the server. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(/(?:^|;\\s*)sb-[^=]*-auth-token/.test(document.cookie))document.documentElement.dataset.auth='in'}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
         <link

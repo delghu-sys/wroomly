@@ -3,7 +3,6 @@ import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { generateClaimToken, hashClaimToken, claimTokenExpiry } from '@/lib/listing-import/claim-token'
 import { canResumeDraft } from '@/lib/listing-import/waiting-drafts'
 
-export const runtime = 'nodejs'
 
 /**
  * POST /api/listing-imports/resume  (form field `requestId`)

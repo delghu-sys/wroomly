@@ -86,7 +86,7 @@ export function rentDatasetJsonLd(opts: {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: 'Ann Arbor student sublet asking rents',
-    description: `Median asking rents for University of Michigan student sublets in Ann Arbor, by bedroom count and neighborhood. Computed live from ${opts.listingCount} active listings on Wroomly; recomputed on every visit.${opts.medianCents ? ` Current overall median: $${Math.round(opts.medianCents / 100).toLocaleString()}/month.` : ''}`,
+    description: `Median asking rents for University of Michigan student sublets in Ann Arbor, by bedroom count and neighborhood. Computed live from ${opts.listingCount} active listings on Wroomly; updated whenever listings change.${opts.medianCents ? ` Current overall median: $${Math.round(opts.medianCents / 100).toLocaleString()}/month.` : ''}`,
     url: `${ORIGIN}/guides/ann-arbor-rent-prices`,
     creator: { '@id': `${ORIGIN}/#organization` },
     dateModified: opts.computedISO,

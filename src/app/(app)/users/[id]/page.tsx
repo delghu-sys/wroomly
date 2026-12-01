@@ -1,7 +1,10 @@
 import { notFound } from 'next/navigation'
 import { suspendedIds } from '@/lib/moderation/suspension'
 import type { Metadata } from 'next'
-import { createClient } from '@/lib/supabase/server'
+import { cacheLife, cacheTag } from 'next/cache'
+import { createPublicClient } from '@/lib/supabase/public'
+import { TAG_LISTINGS, userTag } from '@/lib/cache/tags'
+import { PUBLIC_LISTING_COLUMNS } from '@/lib/listings/columns'
 import type {
   User,
   UserPhoto,
@@ -22,6 +25,84 @@ import { ScrollReveal } from '@/components/home/ScrollReveal'
 import { getListingImageUrl as photoUrl } from '@/lib/utils/listing'
 import { ReportDialog } from '@/components/report/ReportDialog'
 
+/**
+ * Everything on a public profile, cached for every visitor (nothing on this
+ * page depends on who is looking). Null for an unknown or suspended account.
+ * Expired at once by /api/revalidate when the profile, its photos, its
+ * reviews or its listings change (tags `user:<id>` and `listings`).
+ */
+async function getPublicProfile(id: string) {
+  'use cache'
+  cacheLife('hours')
+  cacheTag(userTag(id), TAG_LISTINGS)
+  const supabase = createPublicClient()
+
+  // Public profile: select only non-sensitive columns. The anon role is
+  // column-restricted on `users` (migration 021), so `select('*')` would 403
+  // for logged-out visitors. These are exactly the fields rendered below.
+  const { data: user } = await supabase
+    .from('users')
+    .select(
+      'id, full_name, avatar_url, university, bio, instagram_handle, user_type, is_verified, created_at'
+    )
+    .eq('id', id)
+    .single()
+
+  if (!user) return null
+  if ((await suspendedIds([id])).size > 0) return null
+  const u = user as User
+
+  const [photosRes, reviewsRes, listingsRes] = await Promise.all([
+    supabase
+      .from('user_photos')
+      .select('*')
+      .eq('user_id', id)
+      .order('display_order', { ascending: true }),
+    supabase
+      .from('reviews')
+      .select(
+        '*, reviewer:users!reviews_reviewer_id_fkey(id, full_name, avatar_url)'
+      )
+      .eq('reviewee_id', id)
+      .order('created_at', { ascending: false })
+      .limit(20),
+    supabase
+      .from('listings')
+      .select(`
+        ${PUBLIC_LISTING_COLUMNS},
+        listing_images(*),
+        listing_amenities(*),
+        swap_preferences(*),
+        users:supplier_id(id, full_name, avatar_url, university, is_verified)
+      `)
+      .eq('supplier_id', id)
+      .eq('status', 'active')
+      .order('created_at', { ascending: false })
+      .limit(24),
+  ])
+
+  const photos = (photosRes.data ?? []) as UserPhoto[]
+  const reviews = (reviewsRes.data ?? []) as (Review & {
+    reviewer: Pick<User, 'id' | 'full_name' | 'avatar_url'>
+  })[]
+  const listings = (listingsRes.data ?? []) as unknown as ListingWithDetails[]
+
+  return { user: u, photos, reviews, listings }
+}
+
+// Pre-build the profiles of the hosts behind the newest listings; any other
+// profile is rendered on its first visit and cached from then on.
+export async function generateStaticParams() {
+  const { data } = await createPublicClient()
+    .from('listings')
+    .select('supplier_id')
+    .eq('status', 'active')
+    .order('created_at', { ascending: false })
+    .limit(30)
+  const ids = [...new Set((data ?? []).map(r => r.supplier_id as string))]
+  return ids.length ? ids.map(id => ({ id })) : [{ id: '00000000-0000-0000-0000-000000000000' }]
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -30,15 +111,11 @@ export async function generateMetadata({
   const { id } = await params
   // A suspended account's name must not leak through the tab title or
   // link previews either (the page body already 404s).
-  if ((await suspendedIds([id])).size > 0) {
+  const profile = await getPublicProfile(id)
+  if (!profile) {
     return { title: 'Profile not found', robots: { index: false, follow: false } }
   }
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('users')
-    .select('full_name, is_verified')
-    .eq('id', id)
-    .single()
+  const data = profile.user
 
   const name = data?.full_name ?? 'Profile'
   const description = (data as { is_verified?: boolean } | null)?.is_verified
@@ -69,57 +146,9 @@ export default async function UserProfilePage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const supabase = await createClient()
-
-  // Public profile: select only non-sensitive columns. The anon role is
-  // column-restricted on `users` (migration 021), so `select('*')` would 403
-  // for logged-out visitors. These are exactly the fields rendered below.
-  const { data: user } = await supabase
-    .from('users')
-    .select(
-      'id, full_name, avatar_url, university, bio, instagram_handle, user_type, is_verified, created_at'
-    )
-    .eq('id', id)
-    .single()
-
-  if (!user) notFound()
-  if ((await suspendedIds([id])).size > 0) notFound()
-  const u = user as User
-
-  const [photosRes, reviewsRes, listingsRes] = await Promise.all([
-    supabase
-      .from('user_photos')
-      .select('*')
-      .eq('user_id', id)
-      .order('display_order', { ascending: true }),
-    supabase
-      .from('reviews')
-      .select(
-        '*, reviewer:users!reviews_reviewer_id_fkey(id, full_name, avatar_url)'
-      )
-      .eq('reviewee_id', id)
-      .order('created_at', { ascending: false })
-      .limit(20),
-    supabase
-      .from('listings')
-      .select(`
-        *,
-        listing_images(*),
-        listing_amenities(*),
-        swap_preferences(*),
-        users:supplier_id(id, full_name, avatar_url, university, is_verified)
-      `)
-      .eq('supplier_id', id)
-      .eq('status', 'active')
-      .order('created_at', { ascending: false })
-      .limit(24),
-  ])
-
-  const photos = (photosRes.data ?? []) as UserPhoto[]
-  const reviews = (reviewsRes.data ?? []) as (Review & {
-    reviewer: Pick<User, 'id' | 'full_name' | 'avatar_url'>
-  })[]
-  const listings = (listingsRes.data ?? []) as ListingWithDetails[]
+  const profile = await getPublicProfile(id)
+  if (!profile) notFound()
+  const { user: u, photos, reviews, listings } = profile
 
   const ratingCount = reviews.length
   const ratingAvg =

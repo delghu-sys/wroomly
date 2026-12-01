@@ -1,10 +1,17 @@
+import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { suspendedIds } from '@/lib/moderation/suspension'
-import { clampMeta, clampTitle } from '@/lib/seo/meta'
+import { clampMeta } from '@/lib/seo/meta'
 import type { Metadata } from 'next'
-import { createClient, createServiceClient } from '@/lib/supabase/server'
-import { PUBLIC_LISTING_COLUMNS } from '@/lib/listings/columns'
-import type { ListingWithDetails } from '@/types/database'
+import { createPublicClient } from '@/lib/supabase/public'
+import {
+  getPublicListing,
+  getListingForViewer,
+  getListingViewerState,
+  PUBLIC_STATUSES,
+  type ListingDetail,
+  type ListingPageData,
+} from '@/lib/listings/detail'
 import { BrandedGallery } from '@/components/listings/BrandedGallery'
 import { ListingMap } from '@/components/listings/ListingMap'
 import { AmenityGrid } from '@/components/listings/AmenityGrid'
@@ -26,7 +33,6 @@ import {
 } from 'lucide-react'
 import { walkToCampus } from '@/lib/campus'
 import { formatDateRange, getListingImageUrl } from '@/lib/utils/listing'
-import { format, parseISO } from 'date-fns'
 import {
   JsonLd,
   listingJsonLd,
@@ -34,27 +40,46 @@ import {
 } from '@/components/seo/JsonLd'
 import { ReportDialog } from '@/components/report/ReportDialog'
 
+/*
+ * A public listing page is the same for every visitor, so it is served from
+ * the cache (getPublicListing). Only three small parts depend on who is
+ * looking, and each is filled in per request inside <Suspense>: the booking
+ * box, the report link and the "your reservation" banner.
+ *
+ * A listing that is not public (a draft, archived after booking, or a
+ * suspended host's) is not in that cache; it is read under the viewer's own
+ * session instead, so its owner and the renter who paid still see it and
+ * everyone else gets a 404, exactly as before.
+ */
+
+// Pre-build the newest listings; any other id is rendered on its first visit
+// and cached from then on.
+export async function generateStaticParams() {
+  const { data } = await createPublicClient()
+    .from('listings')
+    .select('id')
+    .eq('status', 'active')
+    .order('created_at', { ascending: false })
+    .limit(30)
+  const ids = (data ?? []).map(r => ({ id: r.id as string }))
+  // At least one entry is required for the route to prerender at all.
+  return ids.length ? ids : [{ id: '00000000-0000-0000-0000-000000000000' }]
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('listings')
-    .select(
-      'title, type, bedrooms, neighborhood, price_per_month, available_from, available_to',
-    )
-    .eq('id', id)
-    .single()
+  const page = await getPublicListing(id)
 
-  if (!data) {
-    return {
-      title: 'Listing not found',
-      description: 'This listing may have been removed or never existed.',
-    }
+  // Not public: either gone, or only visible to its owner / the renter who
+  // paid. Neither belongs in search.
+  if (!page) {
+    return { title: 'Listing', robots: { index: false, follow: false } }
   }
+  const data = page.listing
 
   const bedroomLabel =
     data.bedrooms === 0
@@ -116,141 +141,113 @@ export default async function ListingDetailPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const supabase = await createClient()
+  const page = await getPublicListing(id)
+  if (page) return <ListingView page={page} isPubliclyVisible />
 
-  // Fetch the listing regardless of status. We do the visibility check
-  // below, after we know whether the viewer is the owner or the consumer
-  // who paid — both of whom can see the page even if the listing has
-  // been moved out of public visibility (archived after rent, etc.).
-  const { data: listing } = await supabase
-    .from('listings')
-    .select(`
-      ${PUBLIC_LISTING_COLUMNS},
-      listing_images(*),
-      listing_amenities(*),
-      swap_preferences(*),
-      users:supplier_id(id, full_name, avatar_url, university, created_at, bio, instagram_handle, is_verified)
-    `)
-    .eq('id', id)
-    .single()
+  return (
+    <Suspense fallback={<div className="min-h-[70vh]" />}>
+      <RestrictedListing id={id} />
+    </Suspense>
+  )
+}
 
-  if (!listing) notFound()
-
-  const l = listing as unknown as ListingWithDetails & {
-    users: {
-      id: string
-      full_name: string | null
-      avatar_url: string | null
-      university: string | null
-      created_at: string
-      bio: string | null
-      instagram_handle: string | null
-      is_verified: boolean | null
-    }
-  }
-
-  // Fan-out the independent queries: supplier rating + auth lookup don't
-  // depend on each other, so run them in parallel. Saves one round-trip.
-  // Activity cues (docs/social-share-audit.md item 3) ride along: real save
-  // count from favorites and real view count from listing_viewed events —
-  // both need the service role (favorites RLS is per-user; analytics_events
-  // is service-only). Failure-tolerant: a missing table just yields null → 0.
-  const service = createServiceClient()
-  const [
-    { data: supplierReviews },
-    { data: { user: authUser } },
-    { count: saveCountRaw },
-    { count: viewCountRaw },
-  ] = await Promise.all([
-    supabase.from('reviews').select('rating').eq('reviewee_id', l.supplier_id),
-    supabase.auth.getUser(),
-    service.from('favorites').select('id', { count: 'exact', head: true }).eq('listing_id', id),
-    service
-      .from('analytics_events')
-      .select('id', { count: 'exact', head: true })
-      .eq('name', 'listing_viewed')
-      .eq('props->>listingId', id),
-  ])
-  const saveCount = saveCountRaw ?? 0
-  const viewCount = viewCountRaw ?? 0
-
-  const supplierReviewCount = supplierReviews?.length ?? 0
-  const supplierRatingAvg =
-    supplierReviewCount > 0
-      ? (supplierReviews as { rating: number }[]).reduce((a, r) => a + r.rating, 0) /
-        supplierReviewCount
-      : null
-
-  const isOwner = authUser?.id === l.supplier_id
-
-  // Existing inquiry & conversation + paid status can fan out together for
-  // authenticated non-owners. Note: we check `hasPaid` BEFORE the
-  // visibility gate so a consumer who booked the place can still see it
-  // after status moves to `archived` or any other non-public state.
-  let existingInquiry: { id: string; status: string } | null = null
-  let conversationId: string | null = null
-  let hasPaid = false
-  if (authUser && !isOwner) {
-    const [inquiryRes, paidRes] = await Promise.all([
-      supabase
-        .from('inquiries')
-        .select('id, status')
-        .eq('listing_id', id)
-        .eq('consumer_id', authUser.id)
-        .maybeSingle(),
-      supabase
-        .from('transactions')
-        .select('id')
-        .eq('listing_id', id)
-        .eq('payer_id', authUser.id)
-        .eq('status', 'succeeded')
-        .maybeSingle(),
-    ])
-
-    existingInquiry = inquiryRes.data
-    hasPaid = !!paidRes.data
-
-    // Only fetch the conversation id if an inquiry actually exists.
-    if (existingInquiry) {
-      const { data: convo } = await supabase
-        .from('conversations')
-        .select('id')
-        .eq('inquiry_id', existingInquiry.id)
-        .maybeSingle()
-      conversationId = convo?.id ?? null
-    }
-  }
-
-  // Visibility gate. Public statuses (active/rented/swapped) are visible
-  // to anyone. Non-public statuses (archived/draft/pending_review) are
-  // only visible to the owner — so they can manage their own listings —
-  // or to the consumer who paid for it — so their "My applications" link
-  // never 404s after the supplier archives the listing post-booking.
-  const PUBLIC_STATUSES = ['active', 'rented', 'swapped']
+/** A listing that is not public: only its owner and the renter who paid may see it. */
+async function RestrictedListing({ id }: { id: string }) {
+  const page = await getListingForViewer(id)
+  if (!page) notFound()
+  const l = page.listing
+  const viewer = await getListingViewerState(l.id, l.supplier_id)
   const isPubliclyVisible = PUBLIC_STATUSES.includes(l.status)
-  if (!isPubliclyVisible && !isOwner && !hasPaid) {
-    notFound()
-  }
-  // A suspended host's listings disappear for everyone else at once, even
-  // before (or without) the listing itself being archived.
-  if (!isOwner && (await suspendedIds([l.supplier_id])).size > 0) {
-    notFound()
-  }
+  if (!isPubliclyVisible && !viewer.isOwner && !viewer.hasPaid) notFound()
+  // A suspended host's listings disappear for everyone else at once.
+  if (!viewer.isOwner && (await suspendedIds([l.supplier_id])).size > 0) notFound()
+  return <ListingView page={page} isPubliclyVisible={isPubliclyVisible} />
+}
 
-  const sortedImages = l.listing_images.sort((a, b) => a.display_order - b.display_order)
+/** Booking box for this viewer (owner, signed out, has an inquiry, has paid…). */
+async function ListingSidebar({ listing }: { listing: ListingDetail }) {
+  const v = await getListingViewerState(listing.id, listing.supplier_id)
+  return (
+    <BookingSidebar
+      listing={listing}
+      authUser={v.authUser}
+      isOwner={v.isOwner}
+      existingInquiry={v.existingInquiry}
+      conversationId={v.conversationId}
+      hasPaid={v.hasPaid}
+    />
+  )
+}
 
+async function ListingReport({ listingId, supplierId }: { listingId: string; supplierId: string }) {
+  const v = await getListingViewerState(listingId, supplierId)
+  if (!v.authUser || v.isOwner) return null
+  return (
+    <div className="mt-2">
+      <ReportDialog targetType="listing" targetId={listingId} label="Report this listing" />
+    </div>
+  )
+}
+
+/*
+ * "Your reservation" banner, shown when the viewer has paid for this listing.
+ * Makes it obvious they are looking at their own booking (which is why the
+ * page works even though the listing's status is no longer public).
+ */
+async function ReservationBanner({ listingId, supplierId }: { listingId: string; supplierId: string }) {
+  const v = await getListingViewerState(listingId, supplierId)
+  if (!v.hasPaid) return null
+  return (
+    <div
+      className="mb-6 rounded-2xl border px-5 py-4 flex items-center gap-3"
+      style={{
+        background: 'oklch(0.96 0.04 142)',
+        borderColor: 'oklch(0.85 0.10 142)',
+        color: 'oklch(0.35 0.13 142)',
+      }}
+    >
+      <div
+        className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+        style={{ background: 'oklch(0.55 0.15 142)' }}
+      >
+        <svg
+          className="w-4 h-4 text-white"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div className="flex-1">
+        <p className="font-display text-base tracking-tight">
+          Your reservation
+        </p>
+        <p className="text-xs opacity-80 mt-0.5">
+          You booked this place. It&apos;s hidden from the public browse
+          but stays here for you in <strong>My applications</strong>.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function ListingView({ page, isPubliclyVisible }: { page: ListingPageData; isPubliclyVisible: boolean }) {
+  const { listing: l, saveCount, viewCount, supplierRatingAvg, supplierReviewCount } = page
+  const sortedImages = l.listing_images
   const walk = walkToCampus(l.lat, l.lng)
   const amenities = l.listing_amenities.map(a => a.amenity)
 
   // SEO: only emit Accommodation/Breadcrumb structured data for publicly
-  // visible (active) listings. Don't mark up an archived/rented listing
-  // that's only reachable because the viewer booked it — those shouldn't
-  // surface as available inventory in search.
-  const emitStructuredData = isPubliclyVisible
-
+  // visible listings. An archived/rented listing that's only reachable
+  // because the viewer booked it shouldn't surface as available inventory.
   return (
     <div className="bg-background">
-      {emitStructuredData && (
+      {isPubliclyVisible && (
         <JsonLd
           data={[
             listingJsonLd({
@@ -282,43 +279,9 @@ export default async function ListingDetailPage({
             this listing. Makes it immediately obvious they're looking at
             their own booking (which is why the page works even though the
             listing's status is no longer public). */}
-        {hasPaid && (
-          <div
-            className="mb-6 rounded-2xl border px-5 py-4 flex items-center gap-3"
-            style={{
-              background: 'oklch(0.96 0.04 142)',
-              borderColor: 'oklch(0.85 0.10 142)',
-              color: 'oklch(0.35 0.13 142)',
-            }}
-          >
-            <div
-              className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-              style={{ background: 'oklch(0.55 0.15 142)' }}
-            >
-              <svg
-                className="w-4 h-4 text-white"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <div className="flex-1">
-              <p className="font-display text-base tracking-tight">
-                Your reservation
-              </p>
-              <p className="text-xs opacity-80 mt-0.5">
-                You booked this place. It&apos;s hidden from the public browse
-                but stays here for you in <strong>My applications</strong>.
-              </p>
-            </div>
-          </div>
-        )}
+        <Suspense fallback={null}>
+          <ReservationBanner listingId={l.id} supplierId={l.supplier_id} />
+        </Suspense>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
           {/* Left: main content */}
@@ -352,11 +315,9 @@ export default async function ListingDetailPage({
                         : null
                     }
                   />
-                  {authUser && !isOwner && (
-                    <div className="mt-2">
-                      <ReportDialog targetType="listing" targetId={l.id} label="Report this listing" />
-                    </div>
-                  )}
+                  <Suspense fallback={null}>
+                    <ListingReport listingId={l.id} supplierId={l.supplier_id} />
+                  </Suspense>
                 </div>
 
                 <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] tracking-tight text-ink leading-[1.05]">
@@ -526,14 +487,21 @@ export default async function ListingDetailPage({
 
           {/* Right: booking sidebar */}
           <div className="lg:col-span-1">
-            <BookingSidebar
-              listing={l}
-              authUser={authUser ? { id: authUser.id } : null}
-              isOwner={isOwner}
-              existingInquiry={existingInquiry}
-              conversationId={conversationId}
-              hasPaid={hasPaid}
-            />
+            <Suspense
+              fallback={
+                <BookingSidebar
+                  listing={l}
+                  authUser={null}
+                  isOwner={false}
+                  existingInquiry={null}
+                  conversationId={null}
+                  hasPaid={false}
+                  pending
+                />
+              }
+            >
+              <ListingSidebar listing={l} />
+            </Suspense>
           </div>
         </div>
       </div>
