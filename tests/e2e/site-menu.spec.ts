@@ -38,6 +38,12 @@ test('a click outside closes the menu', async ({ page }) => {
   await page.getByRole('button', { name: /^menu$/i }).click()
   const menu = page.getByRole('navigation', { name: 'Site menu' })
   await expect(menu).toBeVisible()
+  // Right away, not after the header's 500ms transition: the click catcher
+  // must already cover the page below the header. (While the header still had
+  // a backdrop-filter it was the catcher's containing block, so the catcher
+  // was 0px tall and the click went to the page.)
+  const hit = await page.evaluate(() => document.elementFromPoint(640, 760)?.getAttribute('aria-hidden'))
+  expect(hit).toBe('true')
   await page.mouse.click(640, 760)
   await expect(menu).toBeHidden()
 })
