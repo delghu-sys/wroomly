@@ -52,7 +52,7 @@ export function buildSitemap({ listings, neighborhoods, buildings, guides }: Sit
     page('/privacy', 'yearly', 0.3),
     page('/guides', 'monthly', 0.6, newestGuide),
     page('/buildings', 'weekly', 0.7),
-    // Recomputed from live listings on every visit.
+    // Recomputed from live listings whenever they change.
     page('/guides/ann-arbor-rent-prices', 'daily', 0.7, latestListing),
     ...neighborhoods.map(slug => page(`/ann-arbor/${slug}`, 'weekly', 0.7, latestListing)),
     ...buildings.map(slug => page(`/buildings/${slug}`, 'weekly', 0.6)),

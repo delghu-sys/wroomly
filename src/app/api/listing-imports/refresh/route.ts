@@ -6,7 +6,6 @@ import { canRefreshLink } from '@/lib/listing-import/waiting-drafts'
 import { sendEmail } from '@/lib/email/send'
 import { listingImportClaimEmail } from '@/lib/email/templates'
 
-export const runtime = 'nodejs'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://wroomly.app'
 const bodySchema = z.object({ token: z.string().min(1).max(200) })

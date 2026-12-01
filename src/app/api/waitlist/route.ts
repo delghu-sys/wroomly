@@ -3,7 +3,6 @@ import { cookies } from 'next/headers'
 import { createServiceClient } from '@/lib/supabase/server'
 import { ATTRIBUTION_COOKIE, sanitizeSource } from '@/lib/attribution'
 
-export const runtime = 'nodejs'
 
 /**
  * POST /api/waitlist  { email: string, source?: string }

@@ -8,7 +8,6 @@ import { getListingImageUrl, formatDateRange } from '@/lib/utils/listing'
 // the ShareListing sheet and pushed through the Web Share API as a file.
 // Same data fetch + palette as the OG route, plus dates + wroomly.app.
 
-export const runtime = 'nodejs'
 
 const NAVY = '#11131f'
 const MAIZE = '#e8b73f'

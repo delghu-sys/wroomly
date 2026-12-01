@@ -3,7 +3,6 @@ import { z } from 'zod'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { hashClaimToken, isClaimTokenExpired } from '@/lib/listing-import/claim-token'
 
-export const runtime = 'nodejs'
 
 const bodySchema = z.object({ token: z.string().min(1) })
 

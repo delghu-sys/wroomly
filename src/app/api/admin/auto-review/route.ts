@@ -5,7 +5,6 @@ import type { Listing, ListingImage, ListingAmenity } from '@/types/database'
 import { getListingImageUrl as imageUrl } from '@/lib/utils/listing'
 import { dispatchInstantForListing } from '@/lib/match/dispatch'
 
-export const runtime = 'nodejs'
 export const maxDuration = 60
 
 interface BodyShape {

@@ -10,6 +10,14 @@ import { fetchConnectStatus } from '@/lib/stripe'
 import { getListingImageUrl } from '@/lib/utils/listing'
 import { PAYMENTS_ENABLED } from '@/lib/config'
 
+// Private, per-user page: nothing is prerendered for real ids. This single
+// placeholder only lets the shared layout (header, footer) be built ahead of
+// time; real ids render on request, as before.
+export function generateStaticParams() {
+  return [{ id: '_' }]
+}
+
+
 export const metadata: Metadata = { title: 'Chat' }
 
 function imageUrl(path: string | null | undefined): string | null {

@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NEIGHBORHOOD_CONTENT, getNeighborhood, neighborhoodDescription } from '@/lib/seo/neighborhoods'
 import { BUILDINGS } from '@/lib/seo/buildings'
-import { fetchActiveListings, fetchRentSample } from '@/lib/seo/fetch-listings'
+import { fetchActiveListings, fetchRentSample, listingDataAsOf } from '@/lib/seo/fetch-listings'
 import { neighborhoodRent, usd } from '@/lib/seo/rent-stats'
 import { BrandListingCard } from '@/components/listings/BrandListingCard'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -51,7 +51,7 @@ export default async function NeighborhoodPage({
   // sample would be wrong for the busiest neighborhoods (Kerrytown has ~48).
   const rentSample = await fetchRentSample()
   const rent = neighborhoodRent(rentSample, n.name)
-  const asOf = new Date().toLocaleDateString('en-US', {
+  const asOf = new Date(await listingDataAsOf()).toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',

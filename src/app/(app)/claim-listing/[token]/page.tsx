@@ -9,6 +9,14 @@ import { RefreshClaimLink } from '@/components/import/RefreshClaimLink'
 import type { ExtractedListingDraft } from '@/types/listing-import'
 import { ArrowRight, AlertCircle, Sparkles } from 'lucide-react'
 
+// Private, per-user page: nothing is prerendered for real ids. This single
+// placeholder only lets the shared layout (header, footer) be built ahead of
+// time; real ids render on request, as before.
+export function generateStaticParams() {
+  return [{ token: '_' }]
+}
+
+
 export const metadata: Metadata = {
   title: 'Review your draft listing',
   robots: { index: false, follow: false }, // private, tokenized

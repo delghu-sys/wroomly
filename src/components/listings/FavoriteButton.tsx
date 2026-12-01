@@ -17,7 +17,12 @@ import {
 
 interface FavoriteButtonProps {
   listingId: string
-  userId: string | null
+  /**
+   * The viewer's id. Leave it undefined on cached pages (they are the same
+   * for everyone): the button then reads the session in the browser when it
+   * is clicked.
+   */
+  userId?: string | null
   isFavorited: boolean
 }
 
@@ -31,12 +36,14 @@ export function FavoriteButton({ listingId, userId, isFavorited }: FavoriteButto
     e.preventDefault()
     e.stopPropagation()
 
-    if (!userId) {
+    const supabase = createClient()
+    const viewerId =
+      userId !== undefined ? userId : ((await supabase.auth.getSession()).data.session?.user.id ?? null)
+
+    if (!viewerId) {
       setShowAuth(true)
       return
     }
-
-    const supabase = createClient()
     const prev = favorited
     setFavorited(!prev)
 
@@ -44,7 +51,7 @@ export function FavoriteButton({ listingId, userId, isFavorited }: FavoriteButto
       const { error } = await supabase
         .from('favorites')
         .delete()
-        .eq('user_id', userId)
+        .eq('user_id', viewerId)
         .eq('listing_id', listingId)
       if (error) {
         setFavorited(prev)
@@ -53,7 +60,7 @@ export function FavoriteButton({ listingId, userId, isFavorited }: FavoriteButto
     } else {
       const { error } = await supabase
         .from('favorites')
-        .insert({ user_id: userId, listing_id: listingId })
+        .insert({ user_id: viewerId, listing_id: listingId })
       if (error) {
         setFavorited(prev)
         toast.error('Could not save listing')

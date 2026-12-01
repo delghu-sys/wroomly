@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server'
 import { unsubscribeByToken } from '@/lib/match/alerts'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
 
 /**
  * Unsubscribe from Wroomly Match alerts via the manage token (no login).

@@ -1,9 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight, Camera } from 'lucide-react'
-import { createClient } from '@/lib/supabase/server'
-import { PUBLIC_LISTING_COLUMNS } from '@/lib/listings/columns'
-import type { ListingWithDetails } from '@/types/database'
+import { fetchLatestActiveListings } from '@/lib/seo/fetch-listings'
 import { HomeHero } from '@/components/home/HomeHero'
 import { BrandListingCard } from '@/components/listings/BrandListingCard'
 
@@ -11,30 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
+// The homepage is the same for everyone, so it is served from the cache: no
+// session lookup here (the header fills itself in, see the (app) layout), and
+// the newest listings come from a cached query that a listing change expires.
 export default async function HomePage() {
-  const supabase = await createClient()
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  // Newest real listings for the "Newest listings" strip. Same shape the
-  // BrandListingCard expects; `users:supplier_id` disambiguates the host FK
-  // (listings has two FKs to users since migration 025).
-  const { data: newest } = await supabase
-    .from('listings')
-    .select(`
-      ${PUBLIC_LISTING_COLUMNS},
-      listing_images(*),
-      listing_amenities(*),
-      swap_preferences(*),
-      users:supplier_id(id, full_name, avatar_url, university, is_verified)
-    `)
-    .eq('status', 'active')
-    .order('created_at', { ascending: false })
-    .limit(8)
-
-  const listings = (newest ?? []) as unknown as ListingWithDetails[]
+  const listings = await fetchLatestActiveListings(8)
 
   return (
     <div>
@@ -80,7 +59,7 @@ export default async function HomePage() {
               <div key={listing.id} className="w-[230px] shrink-0 snap-start min-[800px]:w-auto">
                 {/* First card's cover is the homepage LCP on mobile —
                     preload it instead of queuing behind the JS. */}
-                <BrandListingCard listing={listing} userId={user?.id ?? null} priorityImage={i === 0} />
+                <BrandListingCard listing={listing} priorityImage={i === 0} />
               </div>
             ))}
           </div>

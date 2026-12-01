@@ -1,5 +1,7 @@
 import 'server-only'
+import { cacheLife, cacheTag } from 'next/cache'
 import { fetchRentSample } from './fetch-listings'
+import { TAG_LISTINGS } from '@/lib/cache/tags'
 import { computeAvailability, summarizeRows, type RentStats } from './rent-math'
 
 /**
@@ -12,7 +14,12 @@ import { computeAvailability, summarizeRows, type RentStats } from './rent-math'
  */
 export * from './rent-math'
 
+// Cached like the sample it is computed from (and so its `asOf` date is the
+// moment the numbers were computed, not the moment the page was viewed).
 export async function computeRentStats(): Promise<RentStats> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag(TAG_LISTINGS)
   const rows = (await fetchRentSample()).filter(
     r => r.price_per_month != null && r.price_per_month > 0,
   )

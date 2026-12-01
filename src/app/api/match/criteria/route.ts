@@ -4,8 +4,6 @@ import { extractProfile, type ChatTurnInput } from '@/lib/match/llm'
 import { humanizeProfile } from '@/lib/match/profile'
 import { allowMatchRequest, CRITERIA_LIMITS } from '@/lib/match/rate-limit'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
 export const maxDuration = 30
 
 /**

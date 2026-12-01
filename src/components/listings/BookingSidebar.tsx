@@ -18,6 +18,13 @@ interface BookingSidebarProps {
   existingInquiry: { id: string; status: string } | null
   conversationId: string | null
   hasPaid: boolean
+  /**
+   * Rendered as the <Suspense> fallback on the cached listing page while the
+   * server looks up the viewer. Signed-out visitors (no session cookie, see
+   * the auth hint in the root layout) already get the real sign-in buttons;
+   * signed-in ones get a placeholder of the same size.
+   */
+  pending?: boolean
 }
 
 const spring = { type: 'spring' as const, stiffness: 100, damping: 20 }
@@ -29,6 +36,7 @@ export function BookingSidebar({
   existingInquiry,
   conversationId,
   hasPaid,
+  pending = false,
 }: BookingSidebarProps) {
   // "Closed" suppresses the inquiry/payment CTAs and shows a generic
   // "no longer available" message. Skip it when the current viewer is
@@ -40,7 +48,9 @@ export function BookingSidebar({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      // Only the first version on screen animates in: when the real sidebar
+      // replaces the pending one it must not slide in a second time.
+      initial={pending ? { opacity: 0, y: 24 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={spring}
       // Cap height to the viewport minus the sticky offset + a small gap;
@@ -145,14 +155,35 @@ export function BookingSidebar({
                 </div>
               </div>
 
-              <InquiryForm
-                listing={listing}
-                authUser={authUser}
-                isOwner={isOwner}
-                existingInquiry={existingInquiry}
-                conversationId={conversationId}
-                hasPaid={hasPaid}
-              />
+              {pending ? (
+                <>
+                  <div className="auth-hint-out">
+                    <InquiryForm
+                      listing={listing}
+                      authUser={null}
+                      isOwner={false}
+                      existingInquiry={null}
+                      conversationId={null}
+                      hasPaid={false}
+                    />
+                  </div>
+                  <div className="auth-hint-in" aria-hidden>
+                    <div className="flex flex-col gap-3">
+                      <div className="h-12 rounded-full bg-navy-soft/70" />
+                      <div className="h-4 w-2/3 mx-auto rounded-full bg-navy-soft/50" />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <InquiryForm
+                  listing={listing}
+                  authUser={authUser}
+                  isOwner={isOwner}
+                  existingInquiry={existingInquiry}
+                  conversationId={conversationId}
+                  hasPaid={hasPaid}
+                />
+              )}
 
               {/* Trust line */}
               {listing.type === 'sublet' && (

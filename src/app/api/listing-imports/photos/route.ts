@@ -6,7 +6,6 @@ import { ensureClaimedBy } from '@/lib/listing-import/claim-guard'
 import { UPLOAD_LIMITS } from '@/lib/listing-import/schema'
 import { verifyUploadedPaths, signImportUrls, UploadError } from '@/lib/listing-import/uploads'
 
-export const runtime = 'nodejs'
 
 const bodySchema = z.object({
   token: z.string().min(1),

@@ -11,6 +11,14 @@ import { walkToCampus } from '@/lib/campus'
 import { isInServiceArea } from '@/lib/listing-import/publish-validation'
 import type { Listing, ListingAmenity, ListingImage, SwapPreference, User } from '@/types/database'
 
+// Private, per-user page: nothing is prerendered for real ids. This single
+// placeholder only lets the shared layout (header, footer) be built ahead of
+// time; real ids render on request, as before.
+export function generateStaticParams() {
+  return [{ id: '_' }]
+}
+
+
 export const metadata: Metadata = { title: 'Admin: Review listing', robots: { index: false, follow: false } }
 
 type Supplier = Pick<User, 'id' | 'full_name' | 'email' | 'phone' | 'avatar_url' | 'university' | 'is_verified' | 'verification_method' | 'is_suspended' | 'created_at'>

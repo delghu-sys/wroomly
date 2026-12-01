@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { COPYRIGHT_YEAR } from '@/lib/copyright'
 import { motion } from 'motion/react'
 import { MessageCircle, ShieldCheck, Tag } from 'lucide-react'
 import { LogoMark } from '@/components/brand/Logo'
@@ -98,7 +99,7 @@ export function AtmosphericAuthPanel({
         transition={{ ...spring, delay: 1.3 }}
         className="relative z-10 hidden lg:block text-xs text-white/35"
       >
-        © {new Date().getFullYear()} Wroomly. Not affiliated with the University of Michigan.
+        © {COPYRIGHT_YEAR} Wroomly. Not affiliated with the University of Michigan.
       </motion.p>
     </div>
   )
