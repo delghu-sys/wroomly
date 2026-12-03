@@ -3013,6 +3013,139 @@ export const GUIDES: Guide[] = [
       { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
   },
+  {
+    slug: 'how-to-write-a-sublet-listing-umich',
+    title: 'How to write a sublet listing that gets the right replies',
+    seoTitle: 'How to Write a Sublet Listing in Ann Arbor',
+    description:
+      'How to write a sublet listing: what to include, which photos to take, what to leave out, and a fill in template for a room near campus.',
+    excerpt:
+      'Your listing is the first screening step. Answer the dates, rent, roommates and landlord questions up front, and use the template to do it.',
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    readingMinutes: 5,
+    sections: [
+      {
+        heading: 'What does a subletter need to know before they message you?',
+        paragraphs: [
+          'A good sublet listing answers the questions a stranger would otherwise have to ask you. Put the exact dates, what is included in the rent, how many people share the place, whether your landlord has signed off, and when the room is free to see in the first few lines. A listing that carries those details gets fewer pointless messages, and the messages it does get are from people who can actually do the dates.',
+          'Think of the listing as your first screening step. Every blank you leave is a question you will answer ten times in your inbox, and a vague post is easy to scroll past or to doubt.',
+          'Here is the short version of what to cover:',
+        ],
+        bullets: [
+          'The move in and move out dates, as real calendar dates, and whether either one can shift',
+          'Whether it is a private room in a shared place or a whole apartment',
+          'How many people live there and how the space is split',
+          'What the rent covers: utilities, internet, laundry, parking',
+          'Where it is and how far it is from campus, by walking time or bus line',
+          'Whether your landlord has approved the sublet, and whether that approval is in writing',
+          'When people can come see it',
+        ],
+      },
+      {
+        heading: 'Which photos earn the first reply?',
+        paragraphs: [
+          'Shoot in daylight and tidy up first. Show the actual room being sublet, the kitchen, the bathroom and any shared space a subletter will use. A listing with a dark phone photo of a corner of a bed reads as either lazy or hiding something, and a reader who has never seen the place will assume the worst.',
+          'Take them on a bright day, and take a few more than you think you need. You can drop the weak ones. If you are leaving furniture, photograph it so nobody has to ask.',
+          'Use this as your photo list:',
+        ],
+        bullets: [
+          'The room itself, from the doorway, with the window in frame',
+          'The bed or the spot where one would go, and the closet or storage',
+          'The kitchen, including the fridge and the stove',
+          'The bathroom, and who shares it',
+          'The living room or common area',
+          'The building from outside, as long as the photo does not show a house number you would rather not post',
+        ],
+      },
+      {
+        heading: 'How do you describe the dates, the rent and what is included?',
+        paragraphs: [
+          'Be specific and put it in the same order every time. The template below is the one to copy. Fill each blank, and read the third column so you know why it is there.',
+          'For the rent, check the going rate before you pick a number. The Ann Arbor rent prices guide shows live median asking rents, and the guide on how to price your sublet walks through how to set yours.',
+          'Pay attention to the "Landlord" line. Only write that approval is in hand if you have it in writing. If you have not asked yet, say so.',
+        ],
+        table: {
+          caption: 'Fill in the blanks sublet listing template, with a reason for each line',
+          columns: ['Blank', 'Example wording', 'Why it is there'],
+          rows: [
+            ['Headline', 'Private room, May to August, short walk to the Diag', 'A reader decides from the headline whether to open the post at all'],
+            ['Dates', 'Available May 1 to August 15. Move in could shift by a few days', 'Dates are the first thing that rules a reader in or out'],
+            ['Rent', '[monthly rent] a month, utilities included', 'A price with what it covers saves a round of messages'],
+            ['Deposit', '[deposit amount], paid and returned as set out in the sublease', 'Readers want to know it exists before they get attached to the room'],
+            ['Who lives there', 'Three roommates, two bathrooms, shared kitchen', 'Strangers need to know who they are moving in with'],
+            ['Included', 'Furnished bed, desk, laundry in the building, internet', 'Saves the "is it furnished?" message'],
+            ['Location', 'Near the bus line, a short walk from campus', 'Distance and transit are what students compare'],
+            ['Landlord', 'Landlord approval: in writing / being requested / not yet asked', 'A reader can plan around the real answer'],
+            ['House rules', 'Quiet hours after 10, no smoking', 'Rules stated up front filter for a good fit'],
+            ['Viewings', 'Evenings this week, or a live video tour', 'A viewing is how a reader checks the place is real'],
+          ],
+        },
+      },
+      {
+        heading: 'What do you say about the landlord and your roommates?',
+        paragraphs: [
+          "Say the truth about where each stands. The university's own off campus housing page tells students to get written agreement from the landlord and the roommates for a sublease, and to use a formal contract rather than a handshake. A listing that says \"landlord approval in writing, roommates all agree\" tells a reader you have done that part.",
+          'If you are still waiting on either, write that too. A line such as "Landlord approval in progress, expected by the end of the month" is honest and a reader can decide what to do with it. Your lease and your landlord decide what is allowed, so ask them rather than guessing, and keep in mind that you can stay responsible to your landlord after you sublet.',
+          "For roommates, describe the household in plain terms: how many people, how the chores and bills work, and what a normal week sounds like. Do not describe a roommate's personal details. Leave their names out until a reader has a real reason to need them.",
+        ],
+      },
+      {
+        heading: 'What should you keep out of a public listing?',
+        paragraphs: [
+          'A public post is read by everyone, including people who are not renters. Keep it to what a stranger needs to decide whether to message you.',
+          "Treat any reply that asks for money before it asks about the room as a warning. The FTC advises you to search the address with the owner's name to see whether the same ad shows up elsewhere, and to walk away from anyone who pressures you to decide fast. It also says a landlord does not need your Social Security number or credit score before you have agreed to rent. The same checks work from your side when you are the one posting.",
+          'Leave these out:',
+        ],
+        bullets: [
+          'Your full street address and unit number. A cross street or a building name is enough until you have talked to someone real',
+          'Your phone number, if the platform has a message button you can use instead',
+          "Your roommates' names, photos or schedules",
+          'Any request to pay before a viewing, or any mention of paying outside the platform',
+          "Anything about who you want to live there. Describe dates, rent and house rules, and nothing about a person's race, religion, sex, family status, disability, national origin or any other protected class",
+          'Your Social Security number, your date of birth, or any bank detail',
+        ],
+      },
+      {
+        heading: 'Where should you go from here?',
+        paragraphs: [
+          'Write the listing with the template, use daylight photos, and post it where students look. On Wroomly, a blue check next to a name shows a verified UMich student and nothing more, so it is one signal and not a guarantee of anything. Listing a place on Wroomly is free.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long should a sublet listing be?',
+        answer:
+          'Long enough to answer the basics and no longer. A headline, the dates, the rent and what it covers, who lives there, where it is, the landlord\'s status and when people can see it will fit in a short post. If a reader has to scroll to find the dates, move the dates up.',
+      },
+      {
+        question: 'Should I put my exact address in a sublet listing?',
+        answer:
+          'Not in a public post. Give the neighborhood, a cross street or the building name, and share the exact address after you have talked to a real person who is serious. Pair that with a live video tour or an in person viewing so the reader can still confirm the place exists.',
+      },
+      {
+        question: 'What price should I list my sublet at?',
+        answer:
+          'Look at the live median asking rents on the Ann Arbor rent prices guide, then compare your room\'s size, location and what is included. The guide on how to price your sublet goes through the steps. List the number with what it covers so readers can compare it fairly.',
+      },
+      {
+        question: 'Can I say who I want to live in my room?',
+        answer:
+          'Stick to dates, rent and house rules. Describe the room and the household, and leave out anything about who a person is, such as their race, religion, sex, family status, disability or national origin. If you are unsure whether a line crosses that mark, leave it out.',
+      },
+    ],
+    links: [
+      { label: 'Price your sublet', href: '/guides/how-to-price-your-sublet' },
+      { label: 'How to sublet your apartment', href: '/guides/how-to-sublet-your-apartment-at-university-of-michigan' },
+      { label: 'Where to find a sublet', href: '/guides/where-to-find-a-sublet-umich' },
+      { label: 'Avoiding sublet scams', href: '/guides/how-to-avoid-sublet-scams-ann-arbor' },
+      { label: 'Ann Arbor rent prices', href: '/guides/ann-arbor-rent-prices' },
+      { label: 'List your place free', href: '/list-place' },
+      { label: 'University of Michigan Dean of Students: finding housing and roommates', href: 'https://deanofstudents.umich.edu/student-programs/beyond-the-diag/finding-housing-roommates/' },
+      { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
+    ],
+  },
 ]
 
 export function getGuide(slug: string): Guide | undefined {
