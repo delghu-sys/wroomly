@@ -41,25 +41,33 @@ export const GUIDES: Guide[] = [
     title: 'How to sublet your apartment at the University of Michigan',
     seoTitle: 'How to Sublet an Apartment in Ann Arbor (UMich)',
     description:
-      'How to sublet your apartment in Ann Arbor: check your lease first, price the room, find a verified UMich subletter, and get paid safely.',
+      'How to sublet your apartment in Ann Arbor: get written landlord and roommate approval, price the room, vet a UMich subletter, cap the deposit and sign a sublease.',
     excerpt:
-      "Leaving for the summer, a co-op, or study abroad? Here's how to sublet your Ann Arbor place without losing money or breaking your lease.",
+      "Leaving for the summer, a co-op, or study abroad? Here's how to sublet your Ann Arbor place step by step without losing money or breaking your lease.",
     published: '2026-07-03',
-    updated: '2026-08-30',
-    readingMinutes: 6,
+    updated: '2026-11-20',
+    readingMinutes: 7,
     sections: [
       {
         heading: 'First: check whether your lease even allows it',
         paragraphs: [
-          "Before anything else, read your lease. Most Ann Arbor leases allow subletting but require written landlord approval, and some charge a small re-let fee. A few prohibit it outright. If you sublet against your lease and your landlord finds out, you can be on the hook. Get approval in writing first.",
-          "If your building is managed by one of the big campus property companies, there's usually a form. Email your leasing office, ask for the sublet policy, and keep the reply. That paper trail protects you later.",
+          'To sublet your apartment at UMich, get written approval from your landlord, and from your roommates if you share a lease, then price the room, vet a subletter, collect the deposit and first month before handing over keys, and sign a written sublease that ends on or before your own lease. You stay responsible to your landlord the whole time.',
+          'Before anything else, read your lease. Most Ann Arbor leases allow subletting but require written landlord approval, and some charge a small re-let fee. A few prohibit it outright. If you sublet against your lease and your landlord finds out, you can be on the hook. Get approval in writing first.',
+          "If your building is managed by one of the big campus property companies, there's usually a form. Email your leasing office, ask for the sublet policy, and keep the reply. That paper trail protects you later. Some landlords also want to screen your subletter the same way they screened you, so ask about that up front.",
+        ],
+      },
+      {
+        heading: 'Do your roommates have to agree?',
+        paragraphs: [
+          "Often, yes. U-M Student Legal Services notes that your lease may require your roommates' consent as well as your landlord's. Even where it doesn't, ask anyway: on a joint lease, everyone signed for the whole rent, so a subletter who stops paying is a problem for the whole apartment, not just you.",
+          'On an individual lease you rent your own bedroom, and the sublet mostly concerns you and the landlord. Your roommates still share a kitchen and a bathroom with whoever moves in, so introduce the subletter before you commit. Not sure which kind you signed? The lease says, and the guide on individual and joint leases explains the difference.',
         ],
       },
       {
         heading: 'Set a price that actually fills the room',
         paragraphs: [
-          "Summer sublets in Ann Arbor almost always go for less than the academic-year rate. Students are competing for a smaller pool of renters, and most people only need May through August. Pricing at or slightly below what you pay is normal. Holding out for full rent usually means an empty room and you paying for it anyway.",
-          'Look at comparable live listings near you to anchor your number. A furnished room a short walk from the Diag commands more than an unfurnished room out in Pittsfield. Location and furniture are the two biggest levers.',
+          'Summer sublets in Ann Arbor almost always go for less than the academic-year rate. Students are competing for a smaller pool of renters, and most people only need May through August. Pricing at or slightly below what you pay is normal. Holding out for full rent usually means an empty room and you paying for it anyway.',
+          'Look at comparable live listings near you to anchor your number. A furnished room a short walk from the Diag commands more than an unfurnished room out in Pittsfield. Location and furniture are the two biggest levers. Say plainly whether utilities and internet are included, because that changes what the number really means.',
         ],
       },
       {
@@ -72,27 +80,70 @@ export const GUIDES: Guide[] = [
           'Exact dates available (and whether they flex)',
           'Rent, deposit, and what utilities are included',
           'How many roommates, and a sentence about them',
-          'Distance to campus / which bus line',
+          'Distance to campus and which bus line',
         ],
       },
       {
         heading: 'Vet your subletter, then get paid safely',
         paragraphs: [
-          "The riskiest part of subletting is handing your place to (and collecting money from) someone you've never met. This is exactly why Wroomly verifies students through their UMich Google login: where you see a blue check, the person messaging you is a real U of M student with a name attached, not an anonymous account. Meet them, or at least do a video call, before anything is signed.",
-          "When money moves, keep it traceable. Collect rent and any deposit by a method with a paper trail, and never take payment by gift card, crypto, or a wire from an account you can't verify. Those are the classic scam patterns. A real subletter will happily pay in a way that protects them too.",
+          "The riskiest part of subletting is handing your place to (and collecting money from) someone you've never met. This is exactly why Wroomly verifies students through their UMich Google login: where you see a blue check, the person messaging you signed in with a UMich account, not an anonymous one. Meet them, or at least do a video call, before anything is signed. Ask for references and a permanent address.",
+          "Student Legal Services says to collect the deposit and the first rent payment before your subletter moves in or gets keys. Keep it traceable: never take payment by gift card, crypto, or a wire from an account you can't verify. Be wary of anyone who wants to rent sight unseen: the Ann Arbor Police Department has confirmed email scams aimed at students and landlords.",
+        ],
+      },
+      {
+        heading: 'How much deposit can you ask a subletter for?',
+        paragraphs: [
+          "Michigan law caps a security deposit at one and a half months' rent, and Student Legal Services applies the same limit to a subletter: no more than one and a half times their monthly rent. Ask your landlord or a lawyer how that applies to your setup rather than guessing.",
+          'Write down who holds the subletter\'s deposit, what it covers, and when it comes back. Your own deposit with the landlord is a separate thing, and it stays on the line for any damage your subletter causes.',
         ],
       },
       {
         heading: 'Put it in writing',
         paragraphs: [
-          'Even a simple written sublease agreement (dates, rent, deposit terms, who pays utilities, condition of the place) saves enormous headaches. It protects both of you if something goes sideways, and most landlords want a copy anyway. Take timestamped move-in photos so the deposit return is a non-issue at the end.',
+          'A written sublease saves enormous headaches. It protects both of you if something goes sideways, and most landlords want a copy anyway. Give your subletter a copy of your own lease too: its rules apply to them while they live there. Take timestamped move-in photos so the deposit return is a non-issue at the end.',
         ],
+        bullets: [
+          'Start and end dates, with the end on or before your own lease ends',
+          "Total rent, the monthly amount, and how and when it's paid",
+          'Deposit amount, who holds it, and when it comes back',
+          'Who pays which utilities and internet, and whose name the accounts stay in',
+          "The landlord's written approval, attached",
+          'What happens if either of you needs to end it early',
+        ],
+      },
+      {
+        heading: "What's the timeline, step by step?",
+        paragraphs: [
+          "Here's the whole process in order. Start as soon as you know you're leaving: listings for summer pile up fast once winter semester winds down.",
+        ],
+        table: {
+          caption: 'Step by step timeline for subletting your Ann Arbor apartment',
+          columns: ['When', 'What to do', 'Done when'],
+          rows: [
+            ["As soon as you know you're leaving", 'Read your lease and ask the leasing office for its sublet policy', 'You have the policy, or approval, in writing'],
+            ['Same week', 'Talk to your roommates', 'Everyone on the lease is on board, in writing if the lease asks for it'],
+            ['Before you list', 'Set the price, take daylight photos, write the listing', 'The listing shows dates, rent, deposit and utilities'],
+            ['While you screen', 'Video call or meet, ask for references and a permanent address', 'You know who you\'re renting to'],
+            ['Before keys', 'Sign the sublease, collect deposit and first month traceably', 'Signed copies for both of you and your landlord'],
+            ['Move out day', 'Take timestamped photos, hand over keys, set up utilities', 'Photos saved, accounts sorted'],
+            ['When the sublet ends', 'Walk through together, return the subletter\'s deposit as agreed', 'Deposit settled, place ready for you or your landlord'],
+          ],
+        },
       },
     ],
     links: [
-      { label: 'Browse UMich sublets', href: '/umich-sublets' },
+      { label: 'How to price your sublet', href: '/guides/how-to-price-your-sublet' },
+      { label: 'Individual vs joint leases', href: '/guides/individual-lease-vs-joint-lease-ann-arbor' },
+      { label: 'Sublet your room while roommates stay', href: '/guides/sublet-your-room-with-roommates-staying' },
+      { label: 'Avoiding sublet scams', href: '/guides/how-to-avoid-sublet-scams-ann-arbor' },
       { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
+      { label: 'Security deposits for sublets', href: '/guides/security-deposits-ann-arbor-sublets' },
       { label: 'Sublet while you study abroad', href: '/guides/sublet-apartment-while-studying-abroad' },
+      { label: 'Wroomly safety page', href: '/safety' },
+      { label: 'Browse current sublets', href: '/listings' },
+      { label: 'U-M Student Legal Services tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
+      { label: 'Michigan security deposit limit, MCL 554.602', href: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-602' },
+      { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
     faqs: [
       {
@@ -101,19 +152,29 @@ export const GUIDES: Guide[] = [
           'Usually, yes. Most Ann Arbor leases allow subletting but require written landlord approval, and some charge a small re-let fee. A few prohibit it outright. Read your lease, email your leasing office for the sublet policy, and keep the written approval before you list your place.',
       },
       {
+        question: "Am I still responsible for rent if my subletter doesn't pay?",
+        answer:
+          'Yes. Subletting does not release you from your lease. U-M Student Legal Services says you stay liable to the landlord for your subtenant\'s acts, including unpaid rent and damage. On a joint lease your roommates are exposed too, which is why choosing your subletter carefully matters so much.',
+      },
+      {
+        question: 'Do my roommates have to agree to my sublet?',
+        answer:
+          "Often, yes. Your lease may require your roommates' consent as well as the landlord's, and on a joint lease everyone shares responsibility for the whole rent. Even on an individual lease, introduce the subletter first: your roommates will share a kitchen and bathroom with them all summer.",
+      },
+      {
         question: 'How much should I charge for a summer sublet at UMich?',
         answer:
           'Price at or slightly below what you pay in rent. Summer sublets in Ann Arbor go for less than the academic-year rate because supply outstrips demand from May through August. Furnished rooms close to Central Campus hold their value best; holding out for full rent usually means an empty room.',
       },
       {
-        question: 'How do I find a subletter I can trust?',
+        question: 'How much of a deposit can I ask a subletter for?',
         answer:
-          'Use a platform that verifies identity. On Wroomly, students who sign in with their UMich Google account carry a blue check, so you can tell a real U of M student from an anonymous one. Meet or video-call before signing, put the agreement in writing, and only accept payment by a traceable method, never wire, gift card, or crypto.',
+          "Michigan law caps a security deposit at one and a half months' rent, and U-M Student Legal Services applies the same cap to a subletter's monthly rent. Collect it with the first month's rent before handing over keys, and write down who holds it and when it comes back.",
       },
       {
         question: 'Do I need a written sublease agreement?',
         answer:
-          'Yes. Even a simple one-page agreement covering dates, rent, deposit terms, utilities, and the condition of the place protects both sides, and most landlords want a copy. Pair it with timestamped move-in photos so the deposit return is straightforward at the end.',
+          "Yes. A written sublease covering dates, rent, deposit terms, utilities, and the landlord's approval protects both sides, and most landlords want a copy. Its end date should fall on or before your own lease's. Pair it with timestamped move-in photos so the deposit return is straightforward.",
       },
     ],
   },
@@ -122,70 +183,127 @@ export const GUIDES: Guide[] = [
     title: "Summer sublets in Ann Arbor: a student's guide",
     seoTitle: 'Summer Sublets in Ann Arbor: Student Guide',
     description:
-      'Everything UMich students need to know about finding or filling a summer sublet in Ann Arbor: timing, pricing, neighborhoods, and how to avoid getting scammed.',
+      'Find or fill a summer sublet in Ann Arbor: a month by month timeline, who must approve, where the money goes, and how to spot scams.',
     excerpt:
-      'When to start looking, what summer rent really costs, and the neighborhoods worth targeting for a May–August sublet.',
+      'A month by month plan for a May to August sublet: when to search, who has to approve it, how to pay safely, and what to do in August.',
     published: '2026-07-03',
-    updated: '2026-08-30',
-    readingMinutes: 5,
+    updated: '2026-12-01',
+    readingMinutes: 6,
     sections: [
       {
-        heading: 'The summer sublet market, explained',
+        heading: 'How do you find a summer sublet in Ann Arbor?',
         paragraphs: [
-          'Most Ann Arbor student leases run 12 months, but a huge chunk of students leave town from roughly May through August. Internships, co-ops, study abroad, or just going home. That mismatch is the entire summer sublet market: thousands of people paying for rooms they aren\'t using, looking for someone to cover them.',
-          'For a subletter, that\'s leverage. Summer rates run well below the academic year, and supply peaks in spring. For someone subletting their place out, it means pricing realistically and listing early.',
+          "Start searching in February, line up the landlord's written approval before you pay anyone, and sign a sublease that ends on or before the original lease does. Summer sublets run from May through August. The cheapest, best located rooms go first, so the people who set a saved search early and ask the right questions get the pick of them.",
+          'The rest of this guide walks the season in order: when to look, what to ask, how to price it, where the money goes, and what to do about the August handoff.',
         ],
       },
       {
-        heading: 'When to start looking',
+        heading: 'Why does the summer sublet market exist?',
         paragraphs: [
-          'The sweet spot to start searching is February through April for a summer move-in. Listings appear steadily through spring, with the biggest wave right around the end of winter semester as people lock in plans. If you wait until May, you\'ll find places. The best-located, best-priced ones are usually gone.',
-          'Setting a saved search early is the cheat code: you get emailed when a matching place posts instead of refreshing listings every day.',
+          'Most Ann Arbor student leases run a full year, but a lot of students leave town from roughly May through August. Internships, co-ops, study abroad, or just going home. That mismatch is the whole market: people paying for rooms they are not using, looking for someone to cover them.',
+          'For a subletter, that gives you the upper hand. Summer sublets typically sit below what the same unit costs on a full year lease, and supply builds through spring. For someone subletting their place out, it means pricing realistically and listing early.',
         ],
       },
       {
-        heading: 'What summer rent actually costs',
+        heading: 'When should you start looking?',
         paragraphs: [
-          'Expect summer sublets to come in noticeably under the academic-year rate for the same unit, often a meaningful discount, because the person subletting just wants to stop paying for an empty room. Furnished places near Central Campus and South University hold value best; rooms further out or unfurnished go for less.',
+          'Work backward from your move-in date. Here is the season month by month:',
+          'Waiting until May still works, since places keep appearing. The best located and best priced ones are usually gone by then. Setting a saved search early is the cheat code: you get emailed when a matching place posts instead of refreshing listings every day.',
+        ],
+        table: {
+          caption: 'A summer sublet timeline from first search to August handoff',
+          columns: ['When', 'If you are looking', 'If you are subletting out'],
+          rows: [
+            ['February', 'Set a saved search and read your own housing situation: dates, budget, furnished or not', 'Read your lease for the sublet clause and ask your landlord what written approval looks like'],
+            ['March', 'Message the first listings that match, and ask every question below', 'Ask your roommates for their consent and list the place with real photos'],
+            ['April', 'Shortlist, see places in person or on live video, and get the agreement drafted', 'Screen applicants, ask for references, and agree on dates and payment'],
+            ['May', 'Sign, pay the deposit and first payment through a traceable method, and do the move-in walkthrough', 'Hand over keys only after the deposit and first payment have cleared'],
+            ['June and July', 'Keep your agreement and your move-in photos somewhere you can find them', 'Stay reachable in case the landlord has a question'],
+            ['August', 'Decide now whether you are leaving or taking over a fall lease, and tell the landlord in writing', 'Walk through the unit together, compare it to your move-in photos, and sort the deposit'],
+          ],
+        },
+      },
+      {
+        heading: 'Who has to say yes before you sublet?',
+        paragraphs: [
+          "Read your lease before anything else. U-M Student Legal Services says you usually need your landlord's written consent to sublease, and that your lease may require your roommates' consent as well. Michigan Legal Help lists whether to allow subleasing, and under what rules, among the choices a landlord gets to make. So an agreement between you and a friend does not settle it. The landlord has to be on board, in writing.",
+          'If you are the one subletting out, the sublease does not take you off the hook. Student Legal Services puts it plainly: subleasing does not release you from liability to the landlord, and you are still the prime leaseholder. If your subtenant damages the place or stops paying, the landlord comes to you. Choose the subtenant carefully.',
+          "If you are the one moving in, ask to see the landlord's written approval, or ask the person subletting to forward it. Without it, you could be paying rent for a room you can be asked to leave.",
         ],
       },
       {
-        heading: 'Neighborhoods worth targeting',
+        heading: 'What does a summer sublet cost?',
         paragraphs: [
-          'For a summer near campus, Central Campus and South University put you closest to everything but cost the most and move fastest. Kerrytown and the Old West Side trade a few minutes of walk for a quieter, cheaper stay. North Campus is ideal if you\'re doing summer research in engineering, music, or art.',
+          'Furnished places near Central Campus and South University tend to hold their value best. Rooms further out or unfurnished tend to go for less. Kerrytown and the Old West Side trade a few minutes of walk for a quieter, cheaper stay, and North Campus suits summer research in engineering, music, or art.',
+          'For actual numbers, use the live ones. Median asking rents by bedroom count are on the Ann Arbor rent prices page, recomputed from current listings every time it loads. Treat any rent figure you saw months ago, in a thread or a post, as stale.',
+          'Before you agree on a price, ask what the rent includes. Utilities, internet, parking, and a furnished room are the four line items that move a total the most.',
         ],
       },
       {
-        heading: 'Stay safe',
+        heading: 'Where does the money go, and when?',
         paragraphs: [
-          'Summer is peak scam season for student housing. Fake listings, "landlords" who need a deposit wired before you can see the place, prices too good to be true. Stick to platforms that verify identity. On Wroomly, students who verify with their UMich Google login carry a blue check, so you can see who is a real U of M student. And never pay anyone by wire, gift card, or crypto, no matter where you found the listing.',
+          "Student Legal Services suggests collecting the deposit and the first rental payment before the subtenant moves in or gets keys. It also notes that the deposit cannot exceed one and a half times the subtenant's monthly rent. Michigan Legal Help describes the same one and a half month cap on security deposits, and says a deposit is the tenant's property unless the landlord establishes a right to all or part of it.",
+          'Pay in a way that leaves a trail: a bank transfer between named people, or a card. The FTC says that if anyone insists you can only pay by wire transfer, gift card, or cryptocurrency, that is a scam signal, because once you send it you probably cannot get it back. Our guide on paying for a sublet safely covers the options in detail.',
+          'Put the agreement in writing. Student Legal Services recommends a sublease that states the total rent, how it will be paid, and the start and end dates, with an end date on or before your original lease. Give the subtenant a copy of the lease too, since it binds them.',
+        ],
+      },
+      {
+        heading: 'How do you spot a summer sublet scam?',
+        paragraphs: [
+          "Summer is peak scam season for student housing, because so many deals are done sight unseen. The FTC lists the usual signs: rent well below the area's typical prices, an owner who is out of the country or has some other reason not to show the place, pressure to decide fast, and a request for your Social Security number before you have agreed to rent.",
+          'Student Legal Services adds one for the other side of the deal: be wary of prospective renters who email asking to rent sight unseen.',
+          'Two habits cover most of it:',
+        ],
+        bullets: [
+          'See the place, in person or on a live video call where they walk you through it. Even then, the FTC warns that a viewing is not a guarantee a property is real or available, so keep the payment rules above.',
+          'Use a platform that verifies who people are. On Wroomly, students who verify with their UMich Google login carry a blue check. It shows a verified student and nothing more, so it is one signal to weigh, not a guarantee.',
+        ],
+      },
+      {
+        heading: 'What happens in August?',
+        paragraphs: [
+          'The sublease should end on or before the original lease, so the handoff needs a plan. Walk through the unit together and compare it to the move-in photos. Student Legal Services recommends documenting the condition with photos or video and having the subtenant complete an inventory checklist at move-in, then walking through again at move-out.',
+          'If you want to stay for fall, that is a different arrangement. A sublet that runs past the original lease needs the landlord, and a takeover moves the lease into your name. Our guide to sublet vs relet vs lease takeover sorts out which is which, and the fall semester sublet guide covers the other end of the year.',
         ],
       },
     ],
     links: [
       { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
+      { label: 'Sublet vs relet vs lease takeover', href: '/guides/sublet-vs-relet-lease-takeover' },
+      { label: 'Fall semester sublet', href: '/guides/fall-semester-sublet-ann-arbor' },
+      { label: 'How to sublet your apartment', href: '/guides/how-to-sublet-your-apartment-at-university-of-michigan' },
+      { label: 'Ann Arbor rent prices', href: '/guides/ann-arbor-rent-prices' },
       { label: 'Sublet while you study abroad', href: '/guides/sublet-apartment-while-studying-abroad' },
+      { label: 'Browse current sublets', href: '/listings' },
+      { label: 'U-M Student Legal Services tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
+      { label: 'Michigan Legal Help on landlord rights and responsibilities', href: 'https://michiganlegalhelp.org/node/14996' },
+      { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
     faqs: [
       {
         question: 'When should I start looking for a summer sublet in Ann Arbor?',
         answer:
-          'Start searching between February and April for a May move-in. Listings appear steadily through spring, with the biggest wave at the end of winter semester. Waiting until May still works, but the best-located and best-priced places are usually taken by then.',
+          'Start searching between February and April for a May move-in. Listings appear steadily through spring, with the biggest wave at the end of winter semester. Waiting until May still works, but the best located and best priced places are usually taken by then.',
       },
       {
         question: 'How much does a summer sublet cost in Ann Arbor?',
         answer:
-          'Noticeably less than the academic-year rate for the same unit. The person subletting mostly wants to stop paying for an empty room. Furnished places near Central Campus and South University hold value best; unfurnished rooms or places farther from campus go for meaningfully less.',
+          'Summer sublets typically sit below the full year rate for the same unit, and furnished places near campus hold value best. For current numbers, check the median asking rents on the live Ann Arbor rent prices page, since figures from past months go stale quickly.',
       },
       {
-        question: 'Which Ann Arbor neighborhoods are best for a summer sublet?',
+        question: "Do I need my landlord's permission to sublet?",
         answer:
-          'Central Campus and South University put you closest to everything but cost the most and fill fastest. Kerrytown and the Old West Side trade a few minutes of walking for quieter, cheaper stays. North Campus is ideal for summer research in engineering, music, or art.',
+          "Usually, yes, in writing. U-M Student Legal Services says you generally need written landlord consent, and your lease may require your roommates' consent too. Read your lease first. If it prohibits subletting, ask the landlord before listing anything.",
       },
       {
-        question: 'Are Ann Arbor summer sublets safe?',
+        question: 'Am I still responsible if my subtenant causes damage or skips rent?',
         answer:
-          'They can be, if you verify who you\'re dealing with. Use a platform that confirms identity: on Wroomly, verified UMich students carry a blue check so you can see who is a real student. See the place in person or over live video, get the agreement in writing, and never pay by wire, gift card, or crypto.',
+          'Yes, you can be. Subleasing does not release you from liability to the landlord, so you remain the prime leaseholder. That is why a written sublease, a deposit collected before move-in, and move-in photos matter so much. For your own situation, check your lease or ask a lawyer.',
+      },
+      {
+        question: 'How do I avoid getting scammed on a summer sublet?',
+        answer:
+          'See the place in person or on a live video walkthrough, and get the agreement in writing before money moves. Never pay by wire, gift card, or cryptocurrency. Listings priced far below comparable places, or owners who cannot show the unit, are the classic warning signs.',
       },
     ],
   },
@@ -489,20 +607,21 @@ export const GUIDES: Guide[] = [
     excerpt:
       "Sublet, sublease, relet, lease takeover, assignment. People use them interchangeably; they mean legally different things. Here is who's on the lease, who holds the risk, and which to pick.",
     published: '2026-07-07',
-    updated: '2026-09-03',
-    readingMinutes: 6,
+    updated: '2026-11-30',
+    readingMinutes: 7,
     sections: [
       {
-        heading: 'The terms, and which ones mean the same thing',
+        heading: 'What is the difference between a sublet, a relet and a lease takeover?',
         paragraphs: [
+          "A sublet keeps you off the lease: the original tenant stays on it and rents the place to you. A relet, also called a lease takeover or assignment, puts you on the lease in the original tenant's place, with the landlord's approval. Sublet for a summer or one semester. Relet if you want the apartment through the end of the lease or longer.",
           "Half the confusion is vocabulary: several of these words are synonyms, and a few are genuinely different arrangements. Sort the synonyms first and the rest is easy.",
-          "Sublet, sublease, subletting, and subleasing all describe the same thing: the original tenant stays on the lease and rents the place to you for a period. “Underlet” is an older legal word for the same arrangement. Relet and re-let (and reletting) are the words Ann Arbor landlords and students use for a lease takeover: you replace the original tenant on the lease. Lease takeover, lease assignment, and lease transfer are all names for that same takeover. So there are really only two arrangements underneath a dozen words.",
+          "Sublet, sublease, subletting, and subleasing all describe the same thing: the original tenant stays on the lease and rents the place to you for a period. “Underlet” is an older legal word for the same arrangement. Relet and re-let (and reletting) are the words Ann Arbor landlords and students use for a lease takeover. Lease takeover, lease assignment, and lease transfer are all names for that same takeover. So there are really only two arrangements underneath a dozen words.",
         ],
       },
       {
         heading: 'The two arrangements, side by side',
         paragraphs: [
-          "A sublet (sublease) keeps the original tenant on the hook; a relet (lease takeover, assignment, transfer) moves you onto the lease in their place. Everything else follows from that one difference:",
+          "A sublet (sublease) keeps the original tenant on the hook. A relet (lease takeover, assignment, transfer) moves you onto the lease in their place. Everything else follows from that one difference:",
         ],
         table: {
           caption:
@@ -514,35 +633,61 @@ export const GUIDES: Guide[] = [
           ],
           rows: [
             ['Who is on the lease', 'Original tenant stays on it', 'You replace them on it'],
-            ['Who holds the risk', 'The original tenant', 'You'],
+            ['Who you pay', 'The original tenant', 'The landlord'],
+            ['Who holds the risk', 'The original tenant answers to the landlord', 'You, once the landlord signs off'],
             ['Landlord approval', 'Usually required, in writing', 'Always required'],
             ['Your deposit', 'Held by the original tenant', 'Held by the landlord'],
             ['Relationship with landlord', 'Indirect, through the tenant', 'Direct, you are the tenant'],
+            ['Does the original tenant walk away?', 'No, they stay responsible', 'Only if the landlord releases them in writing'],
             ['Best for', 'A summer or one semester', 'Staying to lease-end or longer'],
           ],
         },
       },
       {
-        heading: 'Who holds the risk',
+        heading: 'Who holds the risk?',
         paragraphs: [
-          "In a sublet, the original tenant carries the risk in both directions: if you damage the place, the landlord comes after them; if they stop forwarding your rent to the landlord, the problem lands on the unit anyway. That is why a written sublease agreement and traceable payments matter so much.",
-          "In a relet, risk transfers cleanly to you: your name, your deposit, your relationship with the landlord. That is better for long stays, and it is why landlords usually charge a fee and vet you like any new applicant.",
+          "In a sublet, the original tenant carries the risk in both directions. If you damage the place, the landlord comes after them. If you stop paying, they still owe the landlord the rent. U-M Student Legal Services puts it plainly: subleasing does not release the original tenant from liability to the landlord for the subtenant's acts. That is why a written sublease agreement and traceable payments matter so much.",
+          "In a relet, risk moves to you: your name, your deposit, your relationship with the landlord. That is better for long stays, and it is why landlords usually vet you like any new applicant and often charge a fee.",
+          "One catch for the person leaving: a relet only frees you when the landlord agrees to it. Until the landlord signs something that releases you from the old lease, assume you could still be asked about unpaid rent. Get the release in writing.",
         ],
       },
       {
-        heading: 'Which one fits your situation',
+        heading: 'Which one fits your situation?',
         paragraphs: ['A quick decision rule:'],
         bullets: [
-          'Staying a summer or one semester → sublet (flexible, fast, no lease transfer)',
-          'Staying through the end of the lease or longer → relet / takeover (clean, direct)',
-          "Landlord won't approve assignments → sublet with written landlord consent",
-          'You want the unit again next year → relet, then renew directly',
+          'Staying a summer or one semester: sublet. It is flexible, fast, and needs no lease transfer.',
+          'Staying through the end of the lease or longer: relet. It is clean and direct.',
+          "Landlord won't approve assignments: sublet with written landlord consent.",
+          'You want the unit again next year: relet, then renew directly with the landlord.',
+          'You are the one leaving for good: ask for a relet with a written release, because a sublet leaves you responsible.',
+        ],
+      },
+      {
+        heading: 'What does each one look like in a real Ann Arbor lease?',
+        paragraphs: [
+          "Say a twelve month lease runs from September to August and you are leaving in May. If someone wants the room only for May through August, that is a sublet. You stay on the lease, they pay you, and you pay the landlord. If someone wants to take over in January and keep the place for the rest of the lease and maybe renew, that is a relet. The landlord screens them, they sign, and rent goes straight to the landlord.",
+          "Most of the time the lease itself decides which door is open. Some Ann Arbor leases allow subletting with written approval and say nothing about assignment. Others do the reverse. Read the clause, then ask the leasing office which route it will sign.",
+        ],
+      },
+      {
+        heading: 'What if your landlord says no?',
+        paragraphs: [
+          "Whether subleasing is allowed, and under what rules, is the landlord's decision, and Michigan Legal Help notes that changes to a lease generally have to be agreed to by both sides in writing. So a no from the landlord is a real no. Ask what the objection is. Some landlords refuse an assignment but accept a sublet, or approve a specific person after screening.",
+          "Do not hand over keys on a verbal yes. If you sublet against your lease, the landlord can treat it as a lease violation, and you are the one on the lease. For anything that turns on what your lease means, ask the landlord, the city, or a lawyer. U-M Student Legal Services can answer questions from students.",
+        ],
+      },
+      {
+        heading: 'What if you share the lease with roommates?',
+        paragraphs: [
+          "On a joint lease, everyone signed for the whole rent. U-M Student Legal Services notes that your lease may require your roommates' consent to a sublease, and even where it does not, ask anyway. Whoever moves in shares your kitchen and bathroom, and if they stop paying, the whole apartment feels it.",
+          "On an individual lease you rent your own bedroom and the arrangement mostly involves you and the landlord. The guide on individual and joint leases explains how to tell which one you signed.",
         ],
       },
       {
         heading: 'Paperwork either way',
         paragraphs: [
-          "Whichever route: get it in writing. A sublet needs a sublease agreement (dates, rent, deposit, utilities, condition) plus the landlord's written consent. A relet needs the landlord's assignment paperwork. On Wroomly, a blue check shows which side has verified as a UMich student, which takes most of the guesswork out of who you are dealing with. The paperwork removes the rest.",
+          "Whichever route: get it in writing. A sublet needs a sublease agreement (dates, rent, deposit, utilities, condition) plus the landlord's written consent. A relet needs the landlord's assignment paperwork, ideally with a release for the person leaving.",
+          "Before money moves, look at the place or video call it, and pay in a way you can trace. The FTC warns against anyone who insists on wire transfers, gift cards or cryptocurrency, because that money is usually gone for good. On Wroomly, a blue check shows which side has verified as a UMich student, which takes most of the guesswork out of who you are dealing with. The paperwork removes the rest.",
         ],
       },
     ],
@@ -551,27 +696,34 @@ export const GUIDES: Guide[] = [
       { label: 'Security deposits', href: '/guides/security-deposits-ann-arbor-sublets' },
       { label: 'Housing timeline', href: '/guides/umich-off-campus-housing-timeline' },
       { label: 'Individual vs joint lease', href: '/guides/individual-lease-vs-joint-lease-ann-arbor' },
+      { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
+      { label: 'Sublet your room while roommates stay', href: '/guides/sublet-your-room-with-roommates-staying' },
+      { label: 'Summer sublets in Ann Arbor', href: '/guides/summer-sublets-in-ann-arbor-student-guide' },
+      { label: 'Browse current sublets', href: '/listings' },
+      { label: 'U-M Student Legal Services tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
+      { label: 'Michigan Legal Help on landlord rights and responsibilities', href: 'https://michiganlegalhelp.org/node/14996' },
+      { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
     faqs: [
       {
         question: 'What is the difference between a sublet and a relet?',
         answer:
-          'In a sublet, the original tenant stays on the lease and rents the unit to you; they remain responsible to the landlord. In a relet (also called a lease takeover or assignment), you replace them on the lease entirely with landlord approval, becoming the landlord’s direct tenant with your own deposit and obligations.',
+          "In a sublet, the original tenant stays on the lease and rents the unit to you, and they remain responsible to the landlord. In a relet, also called a lease takeover or assignment, you replace them on the lease with landlord approval and become the landlord's direct tenant, with your own deposit and obligations.",
       },
       {
         question: 'Is subletting the same as subleasing?',
         answer:
-          'Yes. Sublet, sublease, subletting, and subleasing are the same arrangement: the original tenant stays on the lease and rents the place to you for a set period while remaining responsible to the landlord. The words are used interchangeably; there is no legal difference between them.',
+          'Yes. Sublet, sublease, subletting, and subleasing are the same arrangement: the original tenant stays on the lease and rents the place to you for a set period while remaining responsible to the landlord. The words are used interchangeably, so there is no legal difference between them.',
       },
       {
         question: 'What does “relet” mean?',
         answer:
-          'To relet (or re-let) an apartment means to hand your lease to someone who takes your place on it, with the landlord’s approval. In Ann Arbor, “relet” is the common word for a lease takeover or assignment: the new person becomes the landlord’s tenant, and you come off the lease entirely.',
+          "To relet, or re-let, an apartment means to hand your lease to someone who takes your place on it, with the landlord's approval. In Ann Arbor, relet is the common word for a lease takeover or assignment. The new person becomes the landlord's tenant, and you come off the lease once the landlord releases you.",
       },
       {
         question: 'What is a lease takeover?',
         answer:
-          'A lease takeover, also called a lease assignment or transfer, is when a new tenant fully replaces the original one on the lease. The landlord approves the new person, who then holds the lease, the deposit, and the obligations directly. It is the same thing Ann Arbor students mean by a relet.',
+          'A lease takeover, also called a lease assignment or transfer, is when a new tenant replaces the original one on the lease. The landlord approves the new person, who then holds the lease, the deposit, and the obligations directly. It is the same thing Ann Arbor students mean by a relet.',
       },
       {
         question: 'Sublease vs lease takeover: which is better?',
@@ -581,7 +733,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Is a lease transfer the same as a sublet?',
         answer:
-          'No. A lease transfer (lease takeover or assignment) moves you onto the lease in place of the original tenant, so you become the landlord’s direct tenant. A sublet keeps the original tenant on the lease; you pay them and they stay responsible to the landlord. A transfer changes who holds the lease; a sublet does not.',
+          "No. A lease transfer, also called a takeover or assignment, moves you onto the lease in place of the original tenant, so you become the landlord's direct tenant. A sublet keeps the original tenant on the lease: you pay them and they stay responsible to the landlord. A transfer changes who holds the lease. A sublet does not.",
+      },
+      {
+        question: 'Am I still responsible after someone takes over my lease?',
+        answer:
+          'Possibly, until the landlord releases you in writing. A takeover only changes who is on the lease if the landlord agrees to it, so ask for a signed release or a new lease in the new tenant\'s name. Without that paper, assume the landlord could still look to you for unpaid rent.',
       },
       {
         question: 'Is a sublet or a relet better for a summer stay?',
@@ -2853,6 +3010,139 @@ export const GUIDES: Guide[] = [
       { label: 'Avoiding sublet scams', href: '/guides/how-to-avoid-sublet-scams-ann-arbor' },
       { label: 'Browse fall dates', href: '/listings' },
       { label: 'Dean of Students guide to finding housing and roommates', href: 'https://deanofstudents.umich.edu/student-programs/beyond-the-diag/finding-housing-roommates/' },
+      { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
+    ],
+  },
+  {
+    slug: 'how-to-write-a-sublet-listing-umich',
+    title: 'How to write a sublet listing that gets the right replies',
+    seoTitle: 'How to Write a Sublet Listing in Ann Arbor',
+    description:
+      'How to write a sublet listing: what to include, which photos to take, what to leave out, and a fill in template for a room near campus.',
+    excerpt:
+      'Your listing is the first screening step. Answer the dates, rent, roommates and landlord questions up front, and use the template to do it.',
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    readingMinutes: 5,
+    sections: [
+      {
+        heading: 'What does a subletter need to know before they message you?',
+        paragraphs: [
+          'A good sublet listing answers the questions a stranger would otherwise have to ask you. Put the exact dates, what is included in the rent, how many people share the place, whether your landlord has signed off, and when the room is free to see in the first few lines. A listing that carries those details gets fewer pointless messages, and the messages it does get are from people who can actually do the dates.',
+          'Think of the listing as your first screening step. Every blank you leave is a question you will answer ten times in your inbox, and a vague post is easy to scroll past or to doubt.',
+          'Here is the short version of what to cover:',
+        ],
+        bullets: [
+          'The move in and move out dates, as real calendar dates, and whether either one can shift',
+          'Whether it is a private room in a shared place or a whole apartment',
+          'How many people live there and how the space is split',
+          'What the rent covers: utilities, internet, laundry, parking',
+          'Where it is and how far it is from campus, by walking time or bus line',
+          'Whether your landlord has approved the sublet, and whether that approval is in writing',
+          'When people can come see it',
+        ],
+      },
+      {
+        heading: 'Which photos earn the first reply?',
+        paragraphs: [
+          'Shoot in daylight and tidy up first. Show the actual room being sublet, the kitchen, the bathroom and any shared space a subletter will use. A listing with a dark phone photo of a corner of a bed reads as either lazy or hiding something, and a reader who has never seen the place will assume the worst.',
+          'Take them on a bright day, and take a few more than you think you need. You can drop the weak ones. If you are leaving furniture, photograph it so nobody has to ask.',
+          'Use this as your photo list:',
+        ],
+        bullets: [
+          'The room itself, from the doorway, with the window in frame',
+          'The bed or the spot where one would go, and the closet or storage',
+          'The kitchen, including the fridge and the stove',
+          'The bathroom, and who shares it',
+          'The living room or common area',
+          'The building from outside, as long as the photo does not show a house number you would rather not post',
+        ],
+      },
+      {
+        heading: 'How do you describe the dates, the rent and what is included?',
+        paragraphs: [
+          'Be specific and put it in the same order every time. The template below is the one to copy. Fill each blank, and read the third column so you know why it is there.',
+          'For the rent, check the going rate before you pick a number. The Ann Arbor rent prices guide shows live median asking rents, and the guide on how to price your sublet walks through how to set yours.',
+          'Pay attention to the "Landlord" line. Only write that approval is in hand if you have it in writing. If you have not asked yet, say so.',
+        ],
+        table: {
+          caption: 'Fill in the blanks sublet listing template, with a reason for each line',
+          columns: ['Blank', 'Example wording', 'Why it is there'],
+          rows: [
+            ['Headline', 'Private room, May to August, short walk to the Diag', 'A reader decides from the headline whether to open the post at all'],
+            ['Dates', 'Available May 1 to August 15. Move in could shift by a few days', 'Dates are the first thing that rules a reader in or out'],
+            ['Rent', '[monthly rent] a month, utilities included', 'A price with what it covers saves a round of messages'],
+            ['Deposit', '[deposit amount], paid and returned as set out in the sublease', 'Readers want to know it exists before they get attached to the room'],
+            ['Who lives there', 'Three roommates, two bathrooms, shared kitchen', 'Strangers need to know who they are moving in with'],
+            ['Included', 'Furnished bed, desk, laundry in the building, internet', 'Saves the "is it furnished?" message'],
+            ['Location', 'Near the bus line, a short walk from campus', 'Distance and transit are what students compare'],
+            ['Landlord', 'Landlord approval: in writing / being requested / not yet asked', 'A reader can plan around the real answer'],
+            ['House rules', 'Quiet hours after 10, no smoking', 'Rules stated up front filter for a good fit'],
+            ['Viewings', 'Evenings this week, or a live video tour', 'A viewing is how a reader checks the place is real'],
+          ],
+        },
+      },
+      {
+        heading: 'What do you say about the landlord and your roommates?',
+        paragraphs: [
+          "Say the truth about where each stands. The university's own off campus housing page tells students to get written agreement from the landlord and the roommates for a sublease, and to use a formal contract rather than a handshake. A listing that says \"landlord approval in writing, roommates all agree\" tells a reader you have done that part.",
+          'If you are still waiting on either, write that too. A line such as "Landlord approval in progress, expected by the end of the month" is honest and a reader can decide what to do with it. Your lease and your landlord decide what is allowed, so ask them rather than guessing, and keep in mind that you can stay responsible to your landlord after you sublet.',
+          "For roommates, describe the household in plain terms: how many people, how the chores and bills work, and what a normal week sounds like. Do not describe a roommate's personal details. Leave their names out until a reader has a real reason to need them.",
+        ],
+      },
+      {
+        heading: 'What should you keep out of a public listing?',
+        paragraphs: [
+          'A public post is read by everyone, including people who are not renters. Keep it to what a stranger needs to decide whether to message you.',
+          "Treat any reply that asks for money before it asks about the room as a warning. The FTC advises you to search the address with the owner's name to see whether the same ad shows up elsewhere, and to walk away from anyone who pressures you to decide fast. It also says a landlord does not need your Social Security number or credit score before you have agreed to rent. The same checks work from your side when you are the one posting.",
+          'Leave these out:',
+        ],
+        bullets: [
+          'Your full street address and unit number. A cross street or a building name is enough until you have talked to someone real',
+          'Your phone number, if the platform has a message button you can use instead',
+          "Your roommates' names, photos or schedules",
+          'Any request to pay before a viewing, or any mention of paying outside the platform',
+          "Anything about who you want to live there. Describe dates, rent and house rules, and nothing about a person's race, religion, sex, family status, disability, national origin or any other protected class",
+          'Your Social Security number, your date of birth, or any bank detail',
+        ],
+      },
+      {
+        heading: 'Where should you go from here?',
+        paragraphs: [
+          'Write the listing with the template, use daylight photos, and post it where students look. On Wroomly, a blue check next to a name shows a verified UMich student and nothing more, so it is one signal and not a guarantee of anything. Listing a place on Wroomly is free.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long should a sublet listing be?',
+        answer:
+          'Long enough to answer the basics and no longer. A headline, the dates, the rent and what it covers, who lives there, where it is, the landlord\'s status and when people can see it will fit in a short post. If a reader has to scroll to find the dates, move the dates up.',
+      },
+      {
+        question: 'Should I put my exact address in a sublet listing?',
+        answer:
+          'Not in a public post. Give the neighborhood, a cross street or the building name, and share the exact address after you have talked to a real person who is serious. Pair that with a live video tour or an in person viewing so the reader can still confirm the place exists.',
+      },
+      {
+        question: 'What price should I list my sublet at?',
+        answer:
+          'Look at the live median asking rents on the Ann Arbor rent prices guide, then compare your room\'s size, location and what is included. The guide on how to price your sublet goes through the steps. List the number with what it covers so readers can compare it fairly.',
+      },
+      {
+        question: 'Can I say who I want to live in my room?',
+        answer:
+          'Stick to dates, rent and house rules. Describe the room and the household, and leave out anything about who a person is, such as their race, religion, sex, family status, disability or national origin. If you are unsure whether a line crosses that mark, leave it out.',
+      },
+    ],
+    links: [
+      { label: 'Price your sublet', href: '/guides/how-to-price-your-sublet' },
+      { label: 'How to sublet your apartment', href: '/guides/how-to-sublet-your-apartment-at-university-of-michigan' },
+      { label: 'Where to find a sublet', href: '/guides/where-to-find-a-sublet-umich' },
+      { label: 'Avoiding sublet scams', href: '/guides/how-to-avoid-sublet-scams-ann-arbor' },
+      { label: 'Ann Arbor rent prices', href: '/guides/ann-arbor-rent-prices' },
+      { label: 'List your place free', href: '/list-place' },
+      { label: 'University of Michigan Dean of Students: finding housing and roommates', href: 'https://deanofstudents.umich.edu/student-programs/beyond-the-diag/finding-housing-roommates/' },
       { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
   },
