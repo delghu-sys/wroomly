@@ -8,7 +8,6 @@ import { sendEmail } from '@/lib/email/send'
 import { listingImportClaimEmail } from '@/lib/email/templates'
 import type { ExtractedListingDraft } from '@/types/listing-import'
 
-export const runtime = 'nodejs'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://wroomly.app'
 

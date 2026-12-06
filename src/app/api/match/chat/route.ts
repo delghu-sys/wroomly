@@ -3,8 +3,6 @@ import { z } from 'zod'
 import { streamChatTurn, type ChatTurnInput } from '@/lib/match/llm'
 import { allowMatchRequest, CHAT_LIMITS } from '@/lib/match/rate-limit'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 /**

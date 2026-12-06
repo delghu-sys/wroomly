@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { COPYRIGHT_YEAR } from '@/lib/copyright'
 import Link from 'next/link'
 import { motion } from 'motion/react'
 import { ArrowRight, Mail } from 'lucide-react'
@@ -213,7 +214,7 @@ export function ComingSoonLanding() {
             >
               wroomly.app
             </a>{' '}
-            · © {new Date().getFullYear()} Wroomly · Not affiliated with the
+            · © {COPYRIGHT_YEAR} Wroomly · Not affiliated with the
             University of Michigan.
           </p>
         </div>

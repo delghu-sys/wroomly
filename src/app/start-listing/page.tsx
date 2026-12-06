@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { COPYRIGHT_YEAR } from '@/lib/copyright'
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { LogoMark } from '@/components/brand/Logo'
@@ -213,7 +214,7 @@ export default async function StartListingPage() {
             <a href="https://wroomly.app" className="underline underline-offset-2 hover:text-white transition">
               wroomly.app
             </a>{' '}
-            · © {new Date().getFullYear()} Wroomly · Not affiliated with the
+            · © {COPYRIGHT_YEAR} Wroomly · Not affiliated with the
             University of Michigan.
           </p>
         </div>

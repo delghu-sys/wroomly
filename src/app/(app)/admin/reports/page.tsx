@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export const dynamic = 'force-dynamic'
 
 const STATUS_TONES: Record<string, string> = {
   open: 'text-[oklch(0.55_0.15_25)] border-[oklch(0.85_0.10_25)] bg-[oklch(0.97_0.04_25)]',

@@ -8,7 +8,6 @@ import { importReviewAdminEmail } from '@/lib/email/templates'
 import { getAdminEmails } from '@/lib/listing-import/admins'
 import type { ListingImportInput } from '@/types/listing-import'
 
-export const runtime = 'nodejs'
 export const maxDuration = 60 // AI extraction can take a while on many photos
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://wroomly.app'

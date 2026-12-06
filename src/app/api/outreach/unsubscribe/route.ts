@@ -14,7 +14,6 @@ import { normalizeEmail } from '@/lib/agents/outreach-policy'
  * was already suppressed — a stranger must not be able to use this endpoint to
  * test whether we hold a given address.
  */
-export const dynamic = 'force-dynamic'
 
 function page(title: string, body: string, status = 200) {
   return new NextResponse(

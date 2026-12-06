@@ -7,7 +7,6 @@ import {
 } from '@/lib/email/saved-search-template'
 import type { SavedSearch } from '@/types/database'
 
-export const runtime = 'nodejs'
 export const maxDuration = 60 // seconds — cron can be slow
 
 /**

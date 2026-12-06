@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { BadgeCheck, ArrowRight } from 'lucide-react'
 import { UMICH_TITLE as TITLE, UMICH_DESCRIPTION as DESCRIPTION, UMICH_FAQS as FAQS } from '@/lib/seo/umich-sublets'
 import { NEIGHBORHOOD_CONTENT } from '@/lib/seo/neighborhoods'
-import { fetchLatestActiveListings, fetchRentSample } from '@/lib/seo/fetch-listings'
-import { summarizeRows, usd, MIN_SAMPLE } from '@/lib/seo/rent-stats'
+import { fetchLatestActiveListings, listingDataAsOf } from '@/lib/seo/fetch-listings'
+import { computeRentStats, usd, MIN_SAMPLE } from '@/lib/seo/rent-stats'
 import { BrandListingCard } from '@/components/listings/BrandListingCard'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/components/seo/JsonLd'
@@ -12,10 +12,8 @@ import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/components/seo/JsonLd'
 // SEO landing page for the head terms "umich sublet" and "university of
 // michigan sublet". The homepage and /listings are about Ann Arbor in general;
 // this page is about exactly that phrase, shows what is live, and answers the
-// questions people ask first. Listings and the rent figure are live, so the
-// page revalidates rather than being fixed at build time.
-export const revalidate = 600
-
+// questions people ask first. Listings and the rent figure come from cached
+// queries that a listing change expires at once (see lib/seo/fetch-listings).
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,9 +38,8 @@ const chip =
   'inline-flex items-center px-3.5 h-9 rounded-full text-[13px] font-medium bg-white/85 border border-line text-ink-soft hover:border-maize-bright/45 hover:text-ink transition'
 
 export default async function UmichSubletsPage() {
-  const [listings, rentSample] = await Promise.all([fetchLatestActiveListings(12), fetchRentSample()])
-  const stats = summarizeRows(rentSample)
-  const asOf = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+  const [listings, stats] = await Promise.all([fetchLatestActiveListings(12), computeRentStats()])
+  const asOf = new Date(await listingDataAsOf()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

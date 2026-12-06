@@ -4,7 +4,6 @@ import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { sendEmail } from '@/lib/email/send'
 import { partnerInquiryEmail } from '@/lib/email/templates'
 
-export const runtime = 'nodejs'
 
 /**
  * POST /api/inquiries/partner

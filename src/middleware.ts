@@ -140,6 +140,13 @@ export async function middleware(request: NextRequest) {
     return supabaseResponse
   }
 
+  // Cache expiry webhook, called by the database (migration 051) with a
+  // bearer secret the route verifies itself. No session, ever. Above the
+  // supply-only gate so a takedown always clears the cached page.
+  if (pathname === '/api/revalidate') {
+    return supabaseResponse
+  }
+
   // ── Supply-only soft-launch gate ────────────────────────────────────────────
   // No-op unless SUPPLY_ONLY_MODE === 'true'. When on, non-exempt visitors
   // (renters / anon) are redirected to /coming-soon; admins, suppliers, and

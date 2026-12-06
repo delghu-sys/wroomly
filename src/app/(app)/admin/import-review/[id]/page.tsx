@@ -9,6 +9,14 @@ import type { ExtractedListingDraft } from '@/types/listing-import'
 import { ArrowLeft, FileText } from 'lucide-react'
 import { isPublishablePhotoPath } from '@/lib/listing-import/schema'
 
+// Private, per-user page: nothing is prerendered for real ids. This single
+// placeholder only lets the shared layout (header, footer) be built ahead of
+// time; real ids render on request, as before.
+export function generateStaticParams() {
+  return [{ id: '_' }]
+}
+
+
 export const metadata: Metadata = {
   title: 'Review AI import',
   robots: { index: false, follow: false },

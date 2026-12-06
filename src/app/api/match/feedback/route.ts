@@ -5,8 +5,6 @@ import { resolveProfile } from '@/lib/match/profile'
 import { manageUrl } from '@/lib/email/match-template'
 import type { MatchAlertSend, MatchFeedback } from '@/types/database'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
 
 /**
  * GET /api/match/feedback?token=…&send=…&v=up|down

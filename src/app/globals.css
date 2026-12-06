@@ -658,3 +658,19 @@
     animation: none !important;
   }
 }
+
+/* Per-visitor parts while the server is still looking up the viewer
+   (NavAccountPending, the pending booking box). The root layout's inline
+   script sets html[data-auth="in"] when a session cookie exists, so the
+   signed-out version shows only to visitors who really are signed out, and a
+   same-size placeholder shows otherwise. Both wrappers are display: contents,
+   so their children lay out as if the wrapper were not there. */
+.auth-hint-in {
+  display: none;
+}
+html[data-auth='in'] .auth-hint-out {
+  display: none;
+}
+html[data-auth='in'] .auth-hint-in {
+  display: contents;
+}

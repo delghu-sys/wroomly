@@ -29,7 +29,6 @@ import type { ReceivedEmail } from '@/lib/universities/inbound'
  * operator — runs after the response. Nothing is ever SENT from this route.
  */
 
-export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 async function fetchReceived(id: string): Promise<ReceivedEmail> {

@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 
-export const runtime = 'nodejs'
 
 // Public, anonymous funnel-event sink (see src/lib/track.ts). Deliberately
 // boring: allowlisted event names, tiny props, a global rate cap, and an

@@ -10,6 +10,14 @@ import { FOLLOWUP_MIN_DAYS, daysSince, followupApprovalHash, followupState } fro
 import { envelopeFor, loadSettings, type Prospect } from '@/lib/universities/runner'
 import { approvalHash, formatFrom, senderProblems } from '@/lib/universities/gate'
 
+// Private, per-user page: nothing is prerendered for real ids. This single
+// placeholder only lets the shared layout (header, footer) be built ahead of
+// time; real ids render on request, as before.
+export function generateStaticParams() {
+  return [{ id: '_' }]
+}
+
+
 export const metadata: Metadata = { title: 'Admin: University', robots: { index: false, follow: false } }
 
 const CONF = { verified: 'Verified: seen on the office’s own page', likely: 'Likely: a general address on an official page', not_found: 'No address found' } as const

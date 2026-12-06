@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { runMatchAlerts } from '@/lib/match/dispatch'
 
-export const runtime = 'nodejs'
 export const maxDuration = 60
 
 /**

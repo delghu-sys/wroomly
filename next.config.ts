@@ -37,6 +37,13 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Cache Components: pages are prerendered and cached, with only the parts
+  // that depend on the visitor (the header's account corner, the booking box)
+  // filled in per request inside <Suspense>. This is what keeps server CPU low.
+  cacheComponents: true,
+  // Keep the existing <Link> prefetch behaviour; adopting Partial Prefetching
+  // is a separate change (it would alter what every link prefetches).
+  partialPrefetching: false,
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

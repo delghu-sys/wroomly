@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { COPYRIGHT_YEAR } from '@/lib/copyright'
 import { AlertTriangle, Mail } from 'lucide-react'
 import { AtmosphericBackground } from '@/components/brand/AtmosphericBackground'
 import { SignOutButton } from './SignOutButton'
@@ -73,7 +74,7 @@ export default function SuspendedPage() {
       </div>
 
       <p className="absolute bottom-6 inset-x-0 text-center text-[11px] text-white/60">
-        © {new Date().getFullYear()} Wroomly. Not affiliated with the
+        © {COPYRIGHT_YEAR} Wroomly. Not affiliated with the
         University of Michigan.
       </p>
     </section>
