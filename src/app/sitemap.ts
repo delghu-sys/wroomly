@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const supabase = await createClient()
     const { data } = await supabase
       .from('listings')
-      .select('id, updated_at, created_at')
+      .select('id, updated_at, created_at, source')
       .eq('status', 'active')
       .order('created_at', { ascending: false })
       .limit(5000)
