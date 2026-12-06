@@ -23,23 +23,45 @@ import { getListingImageUrl, justListedCutoffISO } from '@/lib/utils/listing'
 import { FilterTransitionProvider, PendingResults, PendingIndicator } from '@/components/listings/FilterTransition'
 import { ListingsSplitView } from '@/components/listings/ListingsSplitView'
 
-export const metadata: Metadata = {
-  title: 'Browse University of Michigan Sublets in Ann Arbor',
-  description:
-    'Browse University of Michigan sublets in Ann Arbor. Filter by neighborhood, price, bedrooms, and move-in date. Verified UMich students carry a blue check.',
-  // SEO: every filtered variant (?type=sublet, ?furnished=true, ?q=…) is the
-  // same content sliced differently — canonicalize them all to the bare
-  // /listings URL so crawl equity isn't split across thousands of
-  // near-duplicate parameter URLs.
-  alternates: {
-    canonical: '/listings',
-  },
-  openGraph: {
-    title: 'Browse University of Michigan Sublets in Ann Arbor | Wroomly',
-    description:
-      'UMich sublets in Ann Arbor. Filter by neighborhood, price, and dates.',
-    images: ['/og-default.png'],
-  },
+const BROWSE_TITLE = 'Browse University of Michigan Sublets in Ann Arbor'
+const BROWSE_DESCRIPTION =
+  'Browse University of Michigan sublets in Ann Arbor. Filter by neighborhood, price, bedrooms, and move-in date. Verified UMich students carry a blue check.'
+
+/**
+ * Page 1 and every filtered variant (?furnished=true, ?q=…) canonicalize to
+ * the bare /listings URL, so crawl equity isn't split across thousands of
+ * near-duplicate parameter URLs. Plain pagination is different: page 2 lists
+ * different listings than page 1, so it names itself as canonical. Pointing
+ * pages 2 and up at page 1 told Google they were copies and weakened the
+ * links to the listings on them.
+ *
+ * `?type=sublet` is the only type there is, so it does not count as a filter.
+ */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}): Promise<Metadata> {
+  const raw = await searchParams
+  const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
+  const filterKeys = Object.keys(raw).filter(k => k !== 'page' && !(k === 'type' && first(raw[k]) === 'sublet'))
+  const page = Number(first(raw.page))
+  const paged = filterKeys.length === 0 && Number.isInteger(page) && page > 1
+
+  return {
+    title: paged ? `Ann Arbor UMich Sublets, Page ${page}` : BROWSE_TITLE,
+    description: paged
+      ? `Page ${page} of University of Michigan sublets in Ann Arbor on Wroomly. Verified UMich students carry a blue check.`
+      : BROWSE_DESCRIPTION,
+    alternates: {
+      canonical: paged ? `/listings?page=${page}` : '/listings',
+    },
+    openGraph: {
+      title: `${BROWSE_TITLE} | Wroomly`,
+      description: 'UMich sublets in Ann Arbor. Filter by neighborhood, price, and dates.',
+      images: ['/og-default.png'],
+    },
+  }
 }
 
 export default async function ListingsPage({

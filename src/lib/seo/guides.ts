@@ -2400,9 +2400,9 @@ export const GUIDES: Guide[] = [
   {
     slug: 'sublet-your-room-with-roommates-staying',
     title: 'How to sublet your room when your roommates are staying',
-    seoTitle: 'How to Sublet Your Room With Roommates',
+    seoTitle: 'Subletting Your Room With Roommates in Ann Arbor',
     description:
-      'Subletting your room while roommates stay is a household decision. Check your lease, agree on money and house rules, then list. Includes a roommate agreement checklist.',
+      'Can you sublet your room while your roommates stay? Check your lease, get their sign-off, agree on rent and house rules, then list. Includes a roommate checklist.',
     excerpt:
       'Your roommates will live with whoever takes your room. Here is the order that works: lease and landlord first, roommates second, a fair pick, and a written checklist before move in.',
     published: '2026-11-04',

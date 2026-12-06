@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { isIndexableListing } from './listing-meta.ts'
 
 const ORIGIN = 'https://wroomly.app'
 
@@ -6,6 +7,8 @@ export interface ListingStamp {
   id: string
   updated_at?: string | null
   created_at: string
+  /** 'user' for student-posted; partner-imported listings are kept out of the sitemap. */
+  source?: string | null
 }
 
 export interface SitemapInput {
@@ -57,6 +60,9 @@ export function buildSitemap({ listings, neighborhoods, buildings, guides }: Sit
     ...neighborhoods.map(slug => page(`/ann-arbor/${slug}`, 'weekly', 0.7, latestListing)),
     ...buildings.map(slug => page(`/buildings/${slug}`, 'weekly', 0.6)),
     ...guides.map(g => page(`/guides/${g.slug}`, 'monthly', 0.5, new Date(g.updated))),
-    ...listings.map(l => page(`/listings/${l.id}`, 'weekly', 0.7, new Date(l.updated_at ?? l.created_at))),
+    // Only listings that are allowed in the index (see isIndexableListing).
+    ...listings
+      .filter(l => isIndexableListing(l.source))
+      .map(l => page(`/listings/${l.id}`, 'weekly', 0.7, new Date(l.updated_at ?? l.created_at))),
   ]
 }

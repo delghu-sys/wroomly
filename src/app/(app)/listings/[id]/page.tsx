@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { suspendedIds } from '@/lib/moderation/suspension'
-import { clampMeta } from '@/lib/seo/meta'
+import { listingTitle, listingDescription, isIndexableListing } from '@/lib/seo/listing-meta'
 import type { Metadata } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 import {
@@ -81,54 +81,28 @@ export async function generateMetadata({
   }
   const data = page.listing
 
-  const bedroomLabel =
-    data.bedrooms === 0
-      ? 'Studio'
-      : data.bedrooms === 1
-        ? '1-bedroom'
-        : data.bedrooms
-          ? `${data.bedrooms}-bedroom`
-          : 'Room'
-
-  const typeLabel = 'sublet'
-  const where = data.neighborhood ? `${data.neighborhood}, Ann Arbor` : 'Ann Arbor'
-  const priceLabel = data.price_per_month
-    ? ` — $${Math.round(data.price_per_month / 100).toLocaleString()}/mo`
-    : ''
-
-  // SEO: keyword-led, unique per listing — "{bedrooms} {type} near
-  // {neighborhood}, Ann Arbor — $price/mo". Real fields, never hardcoded.
-  const seoTitle = `${bedroomLabel} ${typeLabel} near ${where}${priceLabel}`
-
-  const dateRange =
-    data.available_from && data.available_to
-      ? `${new Date(data.available_from).toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-        })} – ${new Date(data.available_to).toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-        })}`
-      : 'flexible dates'
-
-  const description = clampMeta(`${bedroomLabel} ${typeLabel} in ${where}, available ${dateRange}. On Wroomly, where verified University of Michigan students carry a blue check.`)
+  const title = listingTitle(data)
+  const description = listingDescription(data)
+  // Partner-imported listings stay browsable but out of the index.
+  const indexable = isIndexableListing(data.source)
 
   return {
-    title: seoTitle,
+    // `absolute`: the title already fits a results page without the brand.
+    title: { absolute: title },
     description,
     alternates: {
       canonical: `/listings/${id}`,
     },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
-      title: `${seoTitle} | Wroomly`,
+      title: `${title} | Wroomly`,
       description,
       type: 'website',
       images: ['/og-default.png'],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${seoTitle} | Wroomly`,
+      title: `${title} | Wroomly`,
       description,
       images: ['/og-default.png'],
     },

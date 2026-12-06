@@ -25,8 +25,8 @@ test('clampTitle leaves room for the " | Wroomly" suffix', () => {
 
 const input = {
   listings: [
-    { id: 'a', updated_at: '2026-11-01T10:00:00Z', created_at: '2026-10-01T00:00:00Z' },
-    { id: 'b', updated_at: null, created_at: '2026-11-04T09:00:00Z' },
+    { id: 'a', updated_at: '2026-11-01T10:00:00Z', created_at: '2026-10-01T00:00:00Z', source: 'user' },
+    { id: 'b', updated_at: null, created_at: '2026-11-04T09:00:00Z', source: 'user' },
   ],
   neighborhoods: ['central-campus'],
   buildings: ['the-yard'],
