@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import Link from 'next/link'
 import { BellRing, Check, Loader2 } from 'lucide-react'
 import { track } from '@/lib/track'
 import type { QuickAlertContext } from '@/lib/match/quick-alert'
@@ -78,6 +79,16 @@ export function EmailAlertCapture({ context, heading, blurb, className = '' }: E
               <p className="mt-1.5 text-[14px] text-ink-soft leading-relaxed">
                 We sent a confirmation to {email.trim()}. You&apos;ll get at most one email a day, and only when something new fits.
               </p>
+              {/* Hidden for anyone already signed in (see .auth-hint-out). */}
+              <div className="auth-hint-out mt-4">
+                <Link
+                  href="/sign-up"
+                  onClick={() => track('account_prompt_clicked', { variant: 'alert_confirmation' })}
+                  className="inline-flex items-center justify-center h-10 px-5 rounded-full bg-navy-deep text-maize-bright text-sm font-semibold hover:bg-navy-deep/90 transition"
+                >
+                  Create a free account to message hosts
+                </Link>
+              </div>
             </div>
           ) : (
             <>
