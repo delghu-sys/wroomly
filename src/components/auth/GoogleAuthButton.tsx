@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 /** Official Google "G" mark. */
-function GoogleG() {
+export function GoogleG() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
       <path
