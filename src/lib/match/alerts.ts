@@ -20,20 +20,15 @@ export interface CreateAlertInput {
   frequency?: MatchFrequency
   source?: string
   userId?: string | null
-  /**
-   * For the one-field quick capture: an address that already has an ACTIVE
-   * alert keeps it untouched. Typing an email into a listing page must never
-   * overwrite the careful profile someone built in the Match chat. A paused or
-   * unsubscribed alert is still re-activated with the new profile — typing the
-   * address again is the same explicit opt-in the chat flow treats it as.
-   */
-  keepExisting?: boolean
 }
 
 /**
- * Create a new alert, or update the existing one for this email (one active
- * alert per address). Re-running the chat with the same email overwrites the
- * old profile and re-activates it. Returns the row + whether it was new.
+ * Create a new alert for this email (one alert per address). An address that
+ * already has one is left completely untouched and returned with
+ * `unchanged: true`: this is called by anonymous callers who only typed an
+ * address, so it must never overwrite someone's profile or re-activate an
+ * alert they unsubscribed. The owner changes their alert through the manage
+ * link in their emails. Returns the row + whether it was new.
  * The legacy `criteria` column is left untouched (rollback path only).
  */
 export async function createOrUpdateAlert(
@@ -50,25 +45,8 @@ export async function createOrUpdateAlert(
     .ilike('email', email)
     .maybeSingle()
 
-  if (existing && input.keepExisting && (existing as MatchAlert).status === 'active') {
-    return { alert: existing as MatchAlert, isNew: false, unchanged: true }
-  }
-
   if (existing) {
-    const { data: updated } = await service
-      .from('match_alerts')
-      .update({
-        profile,
-        transcript: input.transcript,
-        status: 'active',
-        // Honor a re-stated frequency, else keep theirs.
-        ...(input.frequency ? { frequency: input.frequency } : {}),
-        confirmed_at: (existing as MatchAlert).confirmed_at ?? now,
-      })
-      .eq('id', (existing as MatchAlert).id)
-      .select('*')
-      .single()
-    return { alert: updated as MatchAlert, isNew: false }
+    return { alert: existing as MatchAlert, isNew: false, unchanged: true }
   }
 
   const { data: created, error } = await service

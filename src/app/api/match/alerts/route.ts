@@ -25,8 +25,13 @@ import { ANN_ARBOR_NEIGHBORHOODS } from '@/lib/constants'
  *    manage token: the form only collects an address, and returning a token to
  *    whoever typed an email would let them manage someone else's alert.
  *
- * Public + anonymous. The returned manage token (chat path) lets the renter
- * edit/unsubscribe without an account.
+ * Public + anonymous, so it must work for strangers typing someone else's
+ * address. Two rules follow from that:
+ *  - the manage token is NEVER returned in the response; it only goes to the
+ *    address itself, by email (the welcome email's manage / unsubscribe links);
+ *  - an address that already has an alert is never modified or re-activated
+ *    here. The response is identical either way, and the owner is emailed their
+ *    manage link instead.
  */
 const quickSchema = z.discriminatedUnion('kind', [
   z.object({
@@ -95,7 +100,6 @@ export async function POST(request: Request) {
       // who only typed an address.
       frequency: quick ? 'daily' : body.frequency,
       source: quick ? quickAlertSource(quick) : 'match_page',
-      keepExisting: !!quick,
     })
     alert = res.alert
     unchanged = !!res.unchanged
@@ -107,20 +111,24 @@ export async function POST(request: Request) {
     )
   }
 
-  // Already subscribed (quick path): nothing changed, nothing to send. Answer
-  // exactly like a fresh signup so the form can't be used to probe which
-  // addresses are on the list.
-  if (unchanged) return NextResponse.json({ ok: true })
+  // Already subscribed and active via the quick form: nothing to change and
+  // nothing to send. Answer exactly like a fresh signup so the form can't be
+  // used to probe which addresses are on the list.
+  if (unchanged && quick && alert.status === 'active') return NextResponse.json({ ok: true })
 
   // Opt-in doubles as joining the launch list (best-effort, non-blocking).
-  await addToWaitlist(body.email, quick ? quickAlertSource(quick) : 'match')
+  // Skipped for an address that already has an alert: it is already on it.
+  if (!unchanged) await addToWaitlist(body.email, quick ? quickAlertSource(quick) : 'match')
 
   // Welcome / confirmation email (fire-and-forget — the alert is already saved).
-  const tags = humanizeProfile(profile)
+  // For an address that already has an alert this carries the EXISTING alert's
+  // summary and manage link, and goes only to that address: the way an owner
+  // who started over gets back to their settings.
+  const shown = unchanged ? normalizeProfile(alert.profile) : profile
   void (async () => {
     const { subject, html } = matchWelcomeEmail({
-      tags,
-      summary: profile.summary,
+      tags: humanizeProfile(shown),
+      summary: shown.summary,
       token: alert.manage_token,
     })
     await sendEmail({
@@ -134,6 +142,7 @@ export async function POST(request: Request) {
     })
   })()
 
-  if (quick) return NextResponse.json({ ok: true })
-  return NextResponse.json({ ok: true, token: alert.manage_token, tags })
+  // Never the manage token: whoever typed the address may not own it.
+  if (quick || unchanged) return NextResponse.json({ ok: true })
+  return NextResponse.json({ ok: true, tags: humanizeProfile(profile) })
 }
