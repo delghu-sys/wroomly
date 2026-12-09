@@ -19,6 +19,7 @@ import { AuthDivider } from '@/components/auth/AuthDivider'
 import { RoleSelectorCards, type Role } from '@/components/auth/RoleSelectorCards'
 import { UmichSelectorCards } from '@/components/auth/UmichSelectorCards'
 import { RoleContinueCta } from '@/components/auth/RoleContinueCta'
+import { OauthConsent } from '@/components/auth/OauthConsent'
 
 // NOTE: no testimonials on auth panels until real ones exist — see the note
 // in SignInClient.tsx. Real match stories (with permission) go back in via
@@ -56,45 +57,6 @@ const consumerSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters'),
   agreed_to_terms: termsAgreement,
 })
-
-function OauthConsent({
-  agreed,
-  onChange,
-}: {
-  agreed: boolean
-  onChange: (v: boolean) => void
-}) {
-  return (
-    <label className="flex items-start gap-2.5 cursor-pointer select-none rounded-2xl border border-line bg-surface px-4 py-3">
-      <Checkbox
-        checked={agreed}
-        onCheckedChange={c => onChange(c === true)}
-        className="mt-0.5 data-[state=checked]:bg-navy-deep data-[state=checked]:border-navy-deep"
-      />
-      <span className="text-[13px] text-ink-soft leading-snug">
-        I am 18 or older and I agree to the{' '}
-        <Link
-          href="/terms"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-ink hover:text-gold-deep underline-offset-4 underline"
-        >
-          Terms of Service
-        </Link>{' '}
-        and{' '}
-        <Link
-          href="/privacy"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-ink hover:text-gold-deep underline-offset-4 underline"
-        >
-          Privacy Policy
-        </Link>
-        .
-      </span>
-    </label>
-  )
-}
 
 type SupplierForm = z.infer<typeof supplierSchema>
 type ConsumerForm = z.infer<typeof consumerSchema>

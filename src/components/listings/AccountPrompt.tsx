@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { X } from 'lucide-react'
 import { track } from '@/lib/track'
+import { SignInDialog } from '@/components/auth/SignInDialog'
 import {
   isFromAlertEmail,
   parseSeen,
@@ -29,6 +30,7 @@ const DISMISSED_KEY = 'wroomly_account_prompt_dismissed'
 export function AccountPrompt({ listingId }: { listingId: string }) {
   const [variant, setVariant] = useState<PromptVariant>('none')
   const ctaRef = useRef<HTMLAnchorElement>(null)
+  const [dialogOpen, setDialogOpen] = useState(false)
 
   useEffect(() => {
     if (!isFromAlertEmail(window.location.search)) return
@@ -82,7 +84,18 @@ export function AccountPrompt({ listingId }: { listingId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant])
 
-  if (variant === 'none') return null
+  const dialog = (
+    <SignInDialog
+      open={dialogOpen}
+      onOpenChange={setDialogOpen}
+      title="Create your free account"
+      description="Message hosts and save places. It takes under a minute, and you'll come right back to this listing."
+      next={`/listings/${listingId}`}
+      source="prompt"
+    />
+  )
+
+  if (variant === 'none') return dialog
 
   const next = `/listings/${listingId}`
   const body = (
@@ -97,7 +110,14 @@ export function AccountPrompt({ listingId }: { listingId: string }) {
         <Link
           ref={ctaRef}
           href={`/sign-up?next=${encodeURIComponent(next)}`}
-          onClick={() => track('account_prompt_clicked', { variant })}
+          onClick={e => {
+            // Plain click: sign in right here instead of leaving the listing.
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+            e.preventDefault()
+            track('account_prompt_clicked', { variant })
+            setVariant('none')
+            setDialogOpen(true)
+          }}
           className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-navy-deep text-maize-bright text-sm font-semibold hover:bg-navy-deep/90 transition"
         >
           Create a free account
@@ -117,6 +137,8 @@ export function AccountPrompt({ listingId }: { listingId: string }) {
 
   if (variant === 'sheet') {
     return (
+      <>
+      {dialog}
       <div
         role="dialog"
         aria-labelledby="account-prompt-title"
@@ -134,10 +156,13 @@ export function AccountPrompt({ listingId }: { listingId: string }) {
         </button>
         <div className="pr-6">{body}</div>
       </div>
+      </>
     )
   }
 
   return (
+    <>
+    {dialog}
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" data-testid="account-prompt" data-variant="modal">
       <div className="absolute inset-0 bg-navy-deep/60 backdrop-blur-sm" onClick={dismiss} aria-hidden="true" />
       <div
@@ -157,5 +182,6 @@ export function AccountPrompt({ listingId }: { listingId: string }) {
         {body}
       </div>
     </div>
+    </>
   )
 }

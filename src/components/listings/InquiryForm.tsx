@@ -10,6 +10,7 @@ import { CheckCircle2, CreditCard, Loader2, MessageSquare, Send, UserPlus } from
 import { InquiryModal } from './InquiryModal'
 import { getListingImageUrl } from '@/lib/utils/listing'
 import { MagneticLinkCta } from '@/components/brand/MagneticLinkCta'
+import { SignInDialog } from '@/components/auth/SignInDialog'
 
 interface InquiryFormProps {
   listing: ListingWithDetails
@@ -39,6 +40,7 @@ export function InquiryForm({
 }: InquiryFormProps) {
   const [paying, setPaying] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
+  const [signInOpen, setSignInOpen] = useState(false)
 
   const coverImage = listing.listing_images
     ?.slice()
@@ -71,17 +73,27 @@ export function InquiryForm({
           href={`/sign-in?next=/listings/${listing.id}`}
           variant="primary"
           icon={<Send size={16} fill="currentColor" className="-rotate-12" />}
+          onClick={() => setSignInOpen(true)}
         >
           Sign in to inquire
         </MagneticLinkCta>
         <MagneticLinkCta
-          href="/sign-up"
+          href={`/sign-up?next=/listings/${listing.id}`}
           variant="ghost"
           size="sm"
           icon={<UserPlus size={15} />}
+          onClick={() => setSignInOpen(true)}
         >
           Create account
         </MagneticLinkCta>
+        <SignInDialog
+          open={signInOpen}
+          onOpenChange={setSignInOpen}
+          title="Message this host"
+          description="Sign in or create a free account. It takes under a minute, and you'll come right back to this listing."
+          next={`/listings/${listing.id}`}
+          source="message_host"
+        />
         <p className="pt-1 text-[11.5px] text-ink-muted text-center leading-relaxed">
           Inquiries open a private chat, with no commitment until both sides agree.
         </p>
