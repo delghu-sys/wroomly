@@ -187,7 +187,7 @@ export function SignInDialog({
                     </Link>
                     <Link href={`/sign-up?next=${q}`} className={pill}>
                       <UserPlus className="w-[18px] h-[18px]" strokeWidth={2} />
-                      Sign up (not at UMich)
+                      Sign up with email
                     </Link>
                     <p className="pt-2 flex items-start justify-center gap-1.5 text-[12px] leading-snug text-ink-muted text-center">
                       <BadgeCheck className="w-3.5 h-3.5 mt-px shrink-0 text-[#2F6BFF]" aria-hidden="true" />

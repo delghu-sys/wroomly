@@ -128,7 +128,7 @@ test('signed-out "Send inquiry" opens an in-page dialog that returns to the same
     'href',
     `/sign-in?next=${encodeURIComponent(first)}`,
   )
-  await expect(dialog.getByRole('link', { name: 'Sign up (not at UMich)' })).toHaveAttribute(
+  await expect(dialog.getByRole('link', { name: 'Sign up with email' })).toHaveAttribute(
     'href',
     `/sign-up?next=${encodeURIComponent(first)}`,
   )
