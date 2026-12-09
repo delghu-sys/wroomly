@@ -105,17 +105,20 @@ test('a normal visit to a listing never shows the sign-up prompt', async ({ page
 })
 
 /**
- * Signing in at the moment of intent: "Sign in to inquire" and "Save" open a
- * dialog on the listing instead of leaving for a separate page. Google is never
- * actually launched here.
+ * Signing in at the moment of intent: the inquiry button reads "Send inquiry"
+ * for everyone; when signed out, clicking it opens a sign-in dialog on the
+ * listing instead of leaving for another page. Google is never actually launched.
  */
-test('Sign in to inquire opens an in-page dialog that returns to the same listing', async ({ page }) => {
+test('signed-out "Send inquiry" opens an in-page dialog that returns to the same listing', async ({ page }) => {
   const [first] = await twoListingPaths(page)
   test.skip(!first, 'need a live listing')
   await page.goto(first)
 
-  await page.getByRole('link', { name: 'Sign in to inquire' }).first().click()
-  const dialog = page.getByRole('dialog')
+  // The button never announces that you need to sign in.
+  await expect(page.getByText('Sign in to inquire')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Send inquiry' }).first().click()
+
+  const dialog = page.getByTestId('signin-dialog')
   await expect(dialog).toContainText('Message this host')
   await expect(page).toHaveURL(new RegExp(`${first}$`)) // did not navigate away
 
@@ -134,14 +137,9 @@ test('Sign in to inquire opens an in-page dialog that returns to the same listin
     'href',
     `/sign-up?next=${encodeURIComponent(first)}`,
   )
-})
 
-test('a middle-click on "Sign in to inquire" still goes to the sign-in page', async ({ page }) => {
-  const [first] = await twoListingPaths(page)
-  test.skip(!first, 'need a live listing')
-  await page.goto(first)
-  await expect(page.getByRole('link', { name: 'Sign in to inquire' }).first()).toHaveAttribute(
-    'href',
-    `/sign-in?next=${first}`,
-  )
+  // Esc closes it and gives the page its scroll back.
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
 })

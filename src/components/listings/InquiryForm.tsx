@@ -6,10 +6,9 @@ import type { ListingWithDetails } from '@/types/database'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { PAYMENTS_ENABLED } from '@/lib/config'
-import { CheckCircle2, CreditCard, Loader2, MessageSquare, Send, UserPlus } from 'lucide-react'
+import { CheckCircle2, CreditCard, Loader2, MessageSquare, Send } from 'lucide-react'
 import { InquiryModal } from './InquiryModal'
-import { getListingImageUrl } from '@/lib/utils/listing'
-import { MagneticLinkCta } from '@/components/brand/MagneticLinkCta'
+import { formatCents, getListingImageUrl } from '@/lib/utils/listing'
 import { SignInDialog } from '@/components/auth/SignInDialog'
 
 interface InquiryFormProps {
@@ -19,6 +18,30 @@ interface InquiryFormProps {
   existingInquiry: { id: string; status: string } | null
   conversationId: string | null
   hasPaid?: boolean
+}
+
+/** The primary "Send inquiry" button, identical for signed-in and signed-out visitors. */
+function SendInquiryButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="
+        group relative w-full h-12 rounded-full overflow-hidden
+        bg-maize-bright text-navy-deep
+        font-semibold text-sm tracking-tight
+        shadow-glow-maize
+        hover:shadow-glow-maize-strong
+        transition-all duration-300 active:scale-[0.98]
+      "
+    >
+      <span className="absolute inset-0 bg-navy-deep origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+      <span className="relative z-10 inline-flex items-center justify-center gap-2 group-hover:text-maize-bright transition-colors duration-500">
+        <Send className="w-4 h-4 -rotate-12" strokeWidth={2.25} />
+        Send inquiry
+      </span>
+    </button>
+  )
 }
 
 /**
@@ -66,37 +89,30 @@ export function InquiryForm({
   }
 
   // ── Unauthenticated ──
+  // Looks exactly like the signed-in button. Clicking it opens the sign-in
+  // dialog (and returns here afterwards), rather than the button announcing
+  // that you need to sign in.
   if (!authUser) {
     return (
-      <div className="space-y-3">
-        <MagneticLinkCta
-          href={`/sign-in?next=/listings/${listing.id}`}
-          variant="primary"
-          icon={<Send size={16} fill="currentColor" className="-rotate-12" />}
-          onClick={() => setSignInOpen(true)}
-        >
-          Sign in to inquire
-        </MagneticLinkCta>
-        <MagneticLinkCta
-          href={`/sign-up?next=/listings/${listing.id}`}
-          variant="ghost"
-          size="sm"
-          icon={<UserPlus size={15} />}
-          onClick={() => setSignInOpen(true)}
-        >
-          Create account
-        </MagneticLinkCta>
+      <div className="space-y-2">
+        <SendInquiryButton onClick={() => setSignInOpen(true)} />
+        <p className="text-xs text-ink-muted text-center leading-relaxed">
+          Opens a chat with the supplier, no commitment.
+        </p>
         <SignInDialog
           open={signInOpen}
           onOpenChange={setSignInOpen}
+          eyebrow="Free account"
           title="Message this host"
-          description="Sign in or create a free account. It takes under a minute, and you'll come right back to this listing."
+          description="Create a free account or sign in to send your inquiry. You'll come right back to this listing."
           next={`/listings/${listing.id}`}
           source="message_host"
+          listing={{
+            title: listing.title,
+            price: listing.price_per_month ? `${formatCents(listing.price_per_month)}/mo` : null,
+            imageUrl: thumbnailUrl,
+          }}
         />
-        <p className="pt-1 text-[11.5px] text-ink-muted text-center leading-relaxed">
-          Inquiries open a private chat, with no commitment until both sides agree.
-        </p>
       </div>
     )
   }
@@ -251,24 +267,7 @@ export function InquiryForm({
   return (
     <>
       <div className="space-y-2">
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="
-            group relative w-full h-12 rounded-full overflow-hidden
-            bg-maize-bright text-navy-deep
-            font-semibold text-sm tracking-tight
-            shadow-glow-maize
-            hover:shadow-glow-maize-strong
-            transition-all duration-300 active:scale-[0.98]
-          "
-        >
-          <span className="absolute inset-0 bg-navy-deep origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-          <span className="relative z-10 inline-flex items-center justify-center gap-2 group-hover:text-maize-bright transition-colors duration-500">
-            <Send className="w-4 h-4 -rotate-12" strokeWidth={2.25} />
-            Send inquiry
-          </span>
-        </button>
+        <SendInquiryButton onClick={() => setModalOpen(true)} />
         <p className="text-xs text-ink-muted text-center leading-relaxed">
           Opens a chat with the supplier, no commitment.
         </p>
