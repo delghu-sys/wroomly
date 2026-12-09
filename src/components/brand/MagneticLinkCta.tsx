@@ -22,6 +22,11 @@ interface MagneticLinkCtaProps {
   size?: 'md' | 'sm'
   children: ReactNode
   className?: string
+  /**
+   * Intercept a plain left-click (e.g. to open a dialog). The element stays a
+   * real link, so middle-click, open-in-new-tab and no-JS still go to `href`.
+   */
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
 }
 
 /**
@@ -39,6 +44,7 @@ export function MagneticLinkCta({
   size = 'md',
   children,
   className = '',
+  onClick,
 }: MagneticLinkCtaProps) {
   const ref = useRef<HTMLDivElement>(null)
   const x = useMotionValue(0)
@@ -84,6 +90,11 @@ export function MagneticLinkCta({
     >
       <Link
         href={href}
+        onClick={e => {
+          if (!onClick || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+          e.preventDefault()
+          onClick(e)
+        }}
         className={`${base} ${heightCls} ${
           variant === 'primary' ? primary : ghost
         } ${className}`}

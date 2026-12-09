@@ -2,18 +2,10 @@
 
 import { useState, useTransition } from 'react'
 import { Heart } from 'lucide-react'
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog'
+import { SignInDialog } from '@/components/auth/SignInDialog'
 
 interface FavoriteButtonProps {
   listingId: string
@@ -30,6 +22,8 @@ export function FavoriteButton({ listingId, userId, isFavorited }: FavoriteButto
   const [favorited, setFavorited] = useState(isFavorited)
   const [isPending, startTransition] = useTransition()
   const [showAuth, setShowAuth] = useState(false)
+  // Where to return after signing in: the page they were on, read when they click.
+  const [nextPath, setNextPath] = useState('/listings')
   const router = useRouter()
 
   async function toggle(e: React.MouseEvent) {
@@ -41,6 +35,7 @@ export function FavoriteButton({ listingId, userId, isFavorited }: FavoriteButto
       userId !== undefined ? userId : ((await supabase.auth.getSession()).data.session?.user.id ?? null)
 
     if (!viewerId) {
+      setNextPath(`${window.location.pathname}${window.location.search}`)
       setShowAuth(true)
       return
     }
@@ -91,31 +86,14 @@ export function FavoriteButton({ listingId, userId, isFavorited }: FavoriteButto
         />
       </button>
 
-      <Dialog open={showAuth} onOpenChange={setShowAuth}>
-        <DialogContent className="sm:max-w-sm">
-          <DialogHeader>
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-maize/30 flex items-center justify-center mb-2">
-              <Heart className="w-5 h-5 text-navy" />
-            </div>
-            <DialogTitle className="text-center font-display text-xl">Save this listing</DialogTitle>
-            <DialogDescription className="text-center">
-              Sign in to save listings and come back to them later.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col gap-3 mt-2">
-            <Link href={`/sign-in?next=/listings`} onClick={() => setShowAuth(false)}>
-              <Button className="w-full rounded-full bg-navy text-white hover:bg-navy/90 h-11">
-                Sign in
-              </Button>
-            </Link>
-            <Link href="/sign-up" onClick={() => setShowAuth(false)}>
-              <Button variant="outline" className="w-full rounded-full h-11">
-                Create account
-              </Button>
-            </Link>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <SignInDialog
+        open={showAuth}
+        onOpenChange={setShowAuth}
+        title="Save this listing"
+        description="Sign in or create a free account to save listings and come back to them later."
+        next={nextPath}
+        source="save"
+      />
     </>
   )
 }

@@ -35,6 +35,9 @@ const EVENT_NAMES = [
   'account_prompt_shown',
   'account_prompt_dismissed',
   'account_prompt_clicked',
+  // In-page sign-in dialog at the moment of intent (message / save / prompt)
+  'signin_dialog_opened',
+  'signin_google_started',
 ] as const
 
 const bodySchema = z.object({

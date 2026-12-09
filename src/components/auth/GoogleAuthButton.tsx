@@ -53,6 +53,8 @@ interface GoogleAuthButtonProps {
    * the badge; the hint is UX only, never the enforcement.
    */
   umich?: boolean
+  /** Called just before the browser leaves for Google (for funnel tracking). */
+  onStart?: () => void
 }
 
 /**
@@ -68,12 +70,14 @@ export function GoogleAuthButton({
   accepted = false,
   onError,
   umich = false,
+  onStart,
 }: GoogleAuthButtonProps) {
   const [loading, setLoading] = useState(false)
 
   async function handleClick() {
     setLoading(true)
     onError?.('')
+    onStart?.()
     const supabase = createClient()
 
     const params = new URLSearchParams()

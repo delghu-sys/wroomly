@@ -103,3 +103,45 @@ test('a normal visit to a listing never shows the sign-up prompt', async ({ page
   await page.waitForTimeout(7_000)
   await expect(page.getByTestId('account-prompt')).toHaveCount(0)
 })
+
+/**
+ * Signing in at the moment of intent: "Sign in to inquire" and "Save" open a
+ * dialog on the listing instead of leaving for a separate page. Google is never
+ * actually launched here.
+ */
+test('Sign in to inquire opens an in-page dialog that returns to the same listing', async ({ page }) => {
+  const [first] = await twoListingPaths(page)
+  test.skip(!first, 'need a live listing')
+  await page.goto(first)
+
+  await page.getByRole('link', { name: 'Sign in to inquire' }).first().click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('Message this host')
+  await expect(page).toHaveURL(new RegExp(`${first}$`)) // did not navigate away
+
+  // Google stays off until the 18+/Terms box is ticked.
+  const google = dialog.getByRole('button', { name: 'Continue with your UMich Google' })
+  await expect(google).toBeDisabled()
+  await dialog.getByRole('checkbox').click()
+  await expect(google).toBeEnabled()
+
+  // The fallbacks keep the listing to return to.
+  await expect(dialog.getByRole('link', { name: 'Sign in with email' })).toHaveAttribute(
+    'href',
+    `/sign-in?next=${encodeURIComponent(first)}`,
+  )
+  await expect(dialog.getByRole('link', { name: 'Not at UMich? Sign up' })).toHaveAttribute(
+    'href',
+    `/sign-up?next=${encodeURIComponent(first)}`,
+  )
+})
+
+test('a middle-click on "Sign in to inquire" still goes to the sign-in page', async ({ page }) => {
+  const [first] = await twoListingPaths(page)
+  test.skip(!first, 'need a live listing')
+  await page.goto(first)
+  await expect(page.getByRole('link', { name: 'Sign in to inquire' }).first()).toHaveAttribute(
+    'href',
+    `/sign-in?next=${first}`,
+  )
+})
