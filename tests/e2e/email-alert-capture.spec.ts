@@ -122,21 +122,23 @@ test('signed-out "Send inquiry" opens an in-page dialog that returns to the same
   await expect(dialog).toContainText('Message this host')
   await expect(page).toHaveURL(new RegExp(`${first}$`)) // did not navigate away
 
-  // Google stays off until the 18+/Terms box is ticked.
-  const google = dialog.getByRole('button', { name: 'Continue with your UMich Google' })
-  await expect(google).toBeDisabled()
-  await dialog.getByRole('checkbox').click()
-  await expect(google).toBeEnabled()
-
-  // The fallbacks keep the listing to return to.
+  // Three equal choices; the 18+/Terms box only appears once Google is picked.
+  await expect(dialog.getByRole('checkbox')).toHaveCount(0)
   await expect(dialog.getByRole('link', { name: 'Sign in with email' })).toHaveAttribute(
     'href',
     `/sign-in?next=${encodeURIComponent(first)}`,
   )
-  await expect(dialog.getByRole('link', { name: 'Not at UMich? Sign up' })).toHaveAttribute(
+  await expect(dialog.getByRole('link', { name: 'Sign up (not at UMich)' })).toHaveAttribute(
     'href',
     `/sign-up?next=${encodeURIComponent(first)}`,
   )
+  await dialog.getByRole('button', { name: 'Continue with your UMich Google' }).click()
+  const google = dialog.getByRole('button', { name: 'Continue to Google' })
+  await expect(google).toBeDisabled() // Google stays off until the box is ticked
+  await dialog.getByRole('checkbox').click()
+  await expect(google).toBeEnabled()
+  await dialog.getByRole('button', { name: 'Back' }).click()
+  await expect(dialog.getByRole('checkbox')).toHaveCount(0)
 
   // Esc closes it and gives the page its scroll back.
   await page.keyboard.press('Escape')

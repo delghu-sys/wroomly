@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { BadgeCheck, X } from 'lucide-react'
-import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton'
+import { ArrowLeft, BadgeCheck, Mail, UserPlus, X } from 'lucide-react'
+import { GoogleAuthButton, GoogleG } from '@/components/auth/GoogleAuthButton'
 import { OauthConsent } from '@/components/auth/OauthConsent'
 import { useFocusTrap } from '@/lib/hooks/useFocusTrap'
 import { useMounted } from '@/lib/hooks/useMounted'
@@ -33,6 +33,10 @@ interface SignInDialogProps {
   listing?: SignInDialogListing
 }
 
+/** One pill style for every choice, so none of them is easier to miss. */
+const pill =
+  'w-full h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2.5 transition-all duration-300 hover:bg-[oklch(0.98_0.005_85)] hover:border-maize-bright/50 hover:shadow-2 active:scale-[0.98]'
+
 const spring = { type: 'spring' as const, stiffness: 260, damping: 28 }
 
 /**
@@ -56,6 +60,9 @@ export function SignInDialog({
   listing,
 }: SignInDialogProps) {
   const [agreed, setAgreed] = useState(false)
+  // 'choose' shows the three options; the 18+/Terms box only appears once
+  // someone picks Google (email sign-in/up go to pages with their own consent).
+  const [step, setStep] = useState<'choose' | 'consent'>('choose')
   const [error, setError] = useState('')
   const mounted = useMounted()
   const reduce = useReducedMotion()
@@ -64,6 +71,8 @@ export function SignInDialog({
   // Closing always starts the next open clean.
   const close = () => {
     setError('')
+    setStep('choose')
+    setAgreed(false)
     onOpenChange(false)
   }
 
@@ -165,46 +174,56 @@ export function SignInDialog({
                 </div>
               )}
 
-              <div className="mt-6 space-y-3">
-                <OauthConsent agreed={agreed} onChange={setAgreed} />
-                <GoogleAuthButton
-                  intendedType="consumer"
-                  next={next}
-                  umich
-                  accepted={agreed}
-                  disabled={!agreed}
-                  onError={setError}
-                  onStart={() => track('signin_google_started', { source })}
-                  label="Continue with your UMich Google"
-                />
-                {error && (
-                  <p role="alert" className="text-[13px] text-[oklch(0.55_0.20_25)] text-center">
-                    {error}
-                  </p>
+              <div className="mt-6">
+                {step === 'choose' ? (
+                  <div className="space-y-2.5">
+                    <button type="button" onClick={() => setStep('consent')} className={pill}>
+                      <GoogleG />
+                      Continue with your UMich Google
+                    </button>
+                    <Link href={`/sign-in?next=${q}`} className={pill}>
+                      <Mail className="w-[18px] h-[18px]" strokeWidth={2} />
+                      Sign in with email
+                    </Link>
+                    <Link href={`/sign-up?next=${q}`} className={pill}>
+                      <UserPlus className="w-[18px] h-[18px]" strokeWidth={2} />
+                      Sign up (not at UMich)
+                    </Link>
+                    <p className="pt-2 flex items-start justify-center gap-1.5 text-[12px] leading-snug text-ink-muted text-center">
+                      <BadgeCheck className="w-3.5 h-3.5 mt-px shrink-0 text-[#2F6BFF]" aria-hidden="true" />
+                      <span>Your @umich.edu login adds the blue UMich verified check, so hosts know you are a real student.</span>
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep('choose')
+                        setError('')
+                      }}
+                      className="inline-flex items-center gap-1.5 text-[13px] text-ink-muted hover:text-ink transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" /> Back
+                    </button>
+                    <OauthConsent agreed={agreed} onChange={setAgreed} />
+                    <GoogleAuthButton
+                      intendedType="consumer"
+                      next={next}
+                      umich
+                      accepted={agreed}
+                      disabled={!agreed}
+                      onError={setError}
+                      onStart={() => track('signin_google_started', { source })}
+                      label="Continue to Google"
+                    />
+                    {error && (
+                      <p role="alert" className="text-[13px] text-[oklch(0.55_0.20_25)] text-center">
+                        {error}
+                      </p>
+                    )}
+                  </div>
                 )}
-              </div>
-
-              <p className="mt-4 flex items-start justify-center gap-1.5 text-[12px] leading-snug text-ink-muted text-center">
-                <BadgeCheck className="w-3.5 h-3.5 mt-px shrink-0 text-[#2F6BFF]" aria-hidden="true" />
-                <span>Your @umich.edu login adds the blue UMich verified check, so hosts know you are a real student.</span>
-              </p>
-
-              <div className="mt-5 pt-5 border-t border-line/70 flex items-center justify-center gap-x-3 text-[13px] text-ink-soft">
-                <Link
-                  href={`/sign-in?next=${q}`}
-                  className="font-medium text-ink underline underline-offset-4 decoration-line hover:decoration-gold-deep transition-colors"
-                >
-                  Sign in with email
-                </Link>
-                <span className="text-line" aria-hidden="true">
-                  |
-                </span>
-                <Link
-                  href={`/sign-up?next=${q}`}
-                  className="font-medium text-ink underline underline-offset-4 decoration-line hover:decoration-gold-deep transition-colors"
-                >
-                  Not at UMich? Sign up
-                </Link>
               </div>
             </div>
           </motion.div>
