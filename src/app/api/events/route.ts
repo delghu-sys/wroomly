@@ -28,6 +28,13 @@ const EVENT_NAMES = [
   'match_chat_finished',
   'match_alert_created',
   'match_feedback_given',
+  // One-field email capture on listing + search pages
+  'quick_alert_created',
+  'quick_alert_failed',
+  // Soft sign-up prompt for visitors arriving from an alert email
+  'account_prompt_shown',
+  'account_prompt_dismissed',
+  'account_prompt_clicked',
 ] as const
 
 const bodySchema = z.object({

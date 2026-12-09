@@ -124,7 +124,7 @@ ${rank != null ? `<p style="margin:0 0 4px;font-size:11px;font-weight:700;letter
 <p style="margin:0 0 14px;font-size:13.5px;color:#37455a;background:#f6f8fc;border-left:3px solid ${MAIZE};border-radius:0 10px 10px 0;padding:10px 12px;line-height:1.55;">${escapeHtml(l.note)}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
 <td>
-<a href="${APP_URL}/listings/${l.id}" style="display:inline-block;background:${MAIZE};color:${NAVY};font-size:13px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;">View this place →</a>
+<a href="${APP_URL}/listings/${l.id}?from=alert" style="display:inline-block;background:${MAIZE};color:${NAVY};font-size:13px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;">View this place →</a>
 </td>
 <td style="text-align:right;font-size:12px;color:#6b7686;white-space:nowrap;">
 <a href="${feedbackUrl(token, l.send_id, 'up')}" style="display:inline-block;text-decoration:none;border:1px solid #e7ebf2;border-radius:999px;padding:8px 12px;color:${NAVY};font-size:13px;margin-right:6px;">👍</a>

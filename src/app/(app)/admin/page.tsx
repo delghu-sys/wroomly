@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
+import { alertConversion } from '@/lib/match/alert-conversion'
 import { Home, Users, Flag, CreditCard, Sparkles, ArrowRight, Bot, GraduationCap } from 'lucide-react'
 
 export const metadata: Metadata = { title: 'Admin Dashboard' }
@@ -33,6 +34,30 @@ export default async function AdminPage() {
         .select('id', { count: 'exact', head: true })
         .eq('status', 'awaiting_admin_review'),
     ])
+
+  // Visitors who left an email on a listing or search page (the one-field
+  // capture), and how many of those addresses later became accounts. match_alerts
+  // is service-role only, so this runs under it; safe, the admin check above has
+  // already redirected everyone else. Only accounts created after the first
+  // capture can be conversions, so that bounds the user lookup.
+  const service = createServiceClient()
+  const { data: captureRows } = await service
+    .from('match_alerts')
+    .select('email, created_at')
+    .in('source', ['listing_page', 'search_page'])
+    .order('created_at', { ascending: true })
+    .limit(5000)
+  const captured = (captureRows ?? []) as { email: string; created_at: string }[]
+  let capturedUserEmails: string[] = []
+  if (captured.length > 0) {
+    const { data: laterUsers } = await service
+      .from('users')
+      .select('email')
+      .gte('created_at', captured[0].created_at)
+      .limit(5000)
+    capturedUserEmails = ((laterUsers ?? []) as { email: string }[]).map(u => u.email)
+  }
+  const conversion = alertConversion(captured.map(c => c.email), capturedUserEmails)
 
   const totalRevenue = ((totalTxRes.data ?? []) as { amount_cents: number }[])
     .reduce((sum, t) => sum + t.amount_cents, 0)
@@ -115,6 +140,16 @@ export default async function AdminPage() {
           )
         })}
       </div>
+
+      <p
+        data-testid="alert-conversion"
+        className="animate-fade-up delay-100 -mt-6 mb-10 text-[13px] text-ink-muted"
+      >
+        Email alerts from listing and search pages:{' '}
+        <strong className="text-ink font-semibold tabular-nums">{conversion.captured}</strong> captured,{' '}
+        <strong className="text-ink font-semibold tabular-nums">{conversion.converted}</strong> now have an account
+        {conversion.rate != null && <> ({Math.round(conversion.rate * 100)}%)</>}.
+      </p>
 
       <div className="animate-fade-up delay-200 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         {sections.map(({ href, label, desc, icon: Icon, count }) => (

@@ -5,6 +5,7 @@ import type { ListingWithDetails } from '@/types/database'
 import { ListingsFilters } from '@/components/listings/ListingsFilters'
 import { QuickFilterChips } from '@/components/listings/QuickFilterChips'
 import { SaveSearchButton } from '@/components/listings/SaveSearchButton'
+import { EmailAlertCapture } from '@/components/listings/EmailAlertCapture'
 import { ListingsMap, type MapListing } from '@/components/listings/ListingsMap'
 import { ListingsQuickFilters } from '@/components/listings/ListingsQuickFilters'
 import { MobileFilterSheet } from '@/components/listings/MobileFilterSheet'
@@ -376,6 +377,12 @@ export default async function ListingsPage({
         </div>
         {/* Below the flex row (sidebar + results), not inside it: as a third
             child it became a column beside the results and squeezed them. */}
+        <EmailAlertCapture
+          className="mt-10 max-w-3xl mx-auto"
+          context={{ kind: 'search', filters }}
+          heading={typedListings.length === 0 ? "Nothing yet? We'll tell you when it appears." : "Don't see the right place yet?"}
+          blurb="Email me new sublets that match this search. New ones are posted every week, and the good ones go fast."
+        />
         <p className="mt-10 text-center text-[13px] text-ink-muted">
           New here?{' '}
           <Link href="/umich-sublets" className="text-navy underline underline-offset-2 hover:text-gold-deep">
