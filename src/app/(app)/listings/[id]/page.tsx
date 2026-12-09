@@ -17,6 +17,7 @@ import { ListingMap } from '@/components/listings/ListingMap'
 import { AmenityGrid } from '@/components/listings/AmenityGrid'
 import { SupplierCard } from '@/components/listings/SupplierCard'
 import { BookingSidebar } from '@/components/listings/BookingSidebar'
+import { EmailAlertCapture } from '@/components/listings/EmailAlertCapture'
 import { BrandChip } from '@/components/brand/BrandChip'
 import { ScrollReveal } from '@/components/home/ScrollReveal'
 import { ShareListing } from '@/components/listings/ShareListing'
@@ -443,6 +444,19 @@ function ListingView({ page, isPubliclyVisible }: { page: ListingPageData; isPub
                 </div>
               </ScrollReveal>
             )}
+
+            {/* Most visitors never sign up. An email address is a much smaller
+                ask, and a way to bring them back when a match appears. */}
+            <EmailAlertCapture
+              context={{
+                kind: 'listing',
+                neighborhood: l.neighborhood,
+                pricePerMonthCents: l.price_per_month,
+                bedrooms: l.bedrooms,
+              }}
+              heading="Want more places like this?"
+              blurb={`We'll email you new sublets ${l.neighborhood ? `in ${l.neighborhood}` : 'near campus'}${l.price_per_month ? ' around this price' : ''}, so you don't have to keep checking.`}
+            />
 
             {/* Supplier card */}
             <ScrollReveal>

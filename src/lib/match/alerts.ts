@@ -20,6 +20,14 @@ export interface CreateAlertInput {
   frequency?: MatchFrequency
   source?: string
   userId?: string | null
+  /**
+   * For the one-field quick capture: an address that already has an ACTIVE
+   * alert keeps it untouched. Typing an email into a listing page must never
+   * overwrite the careful profile someone built in the Match chat. A paused or
+   * unsubscribed alert is still re-activated with the new profile — typing the
+   * address again is the same explicit opt-in the chat flow treats it as.
+   */
+  keepExisting?: boolean
 }
 
 /**
@@ -30,7 +38,7 @@ export interface CreateAlertInput {
  */
 export async function createOrUpdateAlert(
   input: CreateAlertInput,
-): Promise<{ alert: MatchAlert; isNew: boolean }> {
+): Promise<{ alert: MatchAlert; isNew: boolean; unchanged?: boolean }> {
   const service = createServiceClient()
   const email = input.email.trim()
   const profile = normalizeProfile(input.profile)
@@ -41,6 +49,10 @@ export async function createOrUpdateAlert(
     .select('*')
     .ilike('email', email)
     .maybeSingle()
+
+  if (existing && input.keepExisting && (existing as MatchAlert).status === 'active') {
+    return { alert: existing as MatchAlert, isNew: false, unchanged: true }
+  }
 
   if (existing) {
     const { data: updated } = await service
