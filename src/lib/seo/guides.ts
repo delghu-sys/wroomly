@@ -3146,6 +3146,117 @@ export const GUIDES: Guide[] = [
       { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
     ],
   },
+  {
+    slug: 'landlord-permission-to-sublet-ann-arbor',
+    title: "Do you need your landlord's permission to sublet in Ann Arbor?",
+    seoTitle: 'Landlord Permission to Sublet in Ann Arbor',
+    description:
+      'Check what your lease says about subletting, ask your landlord in writing, and see what to do if the answer is no. A table sorts four common lease wordings.',
+    excerpt:
+      'Your lease decides whether you need a yes. Sort it into one of four wordings, ask in writing, and know what to do if the landlord says no.',
+    published: '2026-12-10',
+    updated: '2026-12-10',
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: 'Where does your lease say anything about subletting?',
+        paragraphs: [
+          "Usually, yes: plan on needing your landlord's written okay before you sublet. University of Michigan Student Legal Services says you will usually need the landlord's written consent, and that your roommates may have to agree too if your lease says so. What your own lease says decides the rest, so open it before you post anything.",
+          'Search the lease for these words: sublet, sublease, assign, assignment, transfer, occupant, guest, and consent. Then read the whole paragraph around each hit, not just the line that matched. A rule about who may live in the unit can matter just as much as a clause with the word sublet in it.',
+          'If you have a roommate on the same lease, read their paperwork too. Your signature may be on a document that lets the landlord treat the whole household as one tenant.',
+          'Put what you find into one of four buckets:',
+        ],
+        bullets: [
+          'The lease says nothing about subletting',
+          'The lease says you need permission',
+          'The lease says permission cannot be unreasonably withheld',
+          'The lease bans subletting or attaches a fee',
+        ],
+      },
+      {
+        heading: 'What does each common clause usually mean?',
+        paragraphs: [
+          'Treat this table as a map of what these wordings commonly mean, not a ruling on your lease. Only your lease, your landlord, and a legal helper can say what your specific words do. The last column is the part to act on.',
+          'Nobody can tell you from this table that a clause holds up or that you are entitled to anything. That is a question for the people in the last section.',
+        ],
+        table: {
+          caption: 'Four common lease wordings, what to confirm in writing, and what to do if the answer is no',
+          columns: ['Lease wording', 'What it commonly means', 'Ask your landlord to confirm in writing', 'If the answer is no'],
+          rows: [
+            ['Silent on subletting', 'Nothing is spelled out, so you do not know where you stand. Do not assume silence is permission', 'That they approve this specific subtenant for these dates', 'Do not sublet. Ask what the landlord would accept instead, then check with Student Legal Services'],
+            ['Permission required', 'You need a yes from the landlord before the subtenant moves in, and Student Legal Services says to expect that yes to be written', "The subtenant's name, the dates, and that the approval covers the whole sublet", 'Ask what the landlord needs to see from the subtenant, such as an application or references, and offer it'],
+            ['Permission cannot be unreasonably withheld', 'The landlord should have a real reason to refuse, but the wording does not say what counts as a real reason', 'Approval, or the reason for refusing, in writing', 'Keep the written reason and take it to Student Legal Services or Michigan Legal Help before you push back'],
+            ['No subletting, or a fee', 'The lease closes the door, or charges to open it', 'Whether the ban has exceptions and what the fee is, in writing', 'Ask about a lease transfer or an early release instead, and get any new arrangement in writing'],
+          ],
+        },
+      },
+      {
+        heading: 'How do you ask your landlord, and what should a written yes say?',
+        paragraphs: [
+          "Ask early and ask in writing, by email or through the tenant portal if your building has one, so there is a record. Say who your subtenant is, the exact start and end dates, and that your sublease will end on or before your own lease does, which is what Student Legal Services advises. Offer to send the subtenant's contact details and references.",
+          'Remember that subletting does not take you off the hook. Student Legal Services notes that you stay the prime leaseholder, so if the subtenant damages the place, stops paying, or breaks the lease, the landlord can look to you. Choose your subtenant like it is your own deposit on the line, because it is.',
+          'A written yes is only useful if it can be read later by someone who was not in the conversation. A thumbs up from a leasing agent in a hallway is not that, and neither is a text that says sure. Send a short email that restates the deal in your own words and ask them to reply yes. Save the reply with your lease. Ask for these points to be in it:',
+        ],
+        bullets: [
+          "Your name and the subtenant's name",
+          'The unit address',
+          'The sublet dates',
+          'That the landlord approves this sublet',
+          'Any fee or extra step, stated plainly',
+          "The date and the landlord's name or office",
+        ],
+      },
+      {
+        heading: 'What if the landlord says no or asks for a fee?',
+        paragraphs: [
+          'First, get the answer and the reason in writing. A flat no by phone is hard to use later. Ask whether the objection is to the subtenant or to subletting at all, because those lead to different next steps. A landlord who dislikes one applicant may accept another who has stronger references.',
+          "If the landlord names a fee, ask what it covers and whether it is in your lease. Do not pay in cash and do not skip the receipt. If the fee or the refusal feels wrong, do not argue it from memory. Take your lease and the messages to Student Legal Services, which helps University of Michigan students with lease questions, or browse the tenant's rights topics on Michigan Legal Help.",
+          "If the answer stays no, you still have options that do not involve sneaking someone in. You can ask about transferring the lease, ask whether the landlord will relist the unit, or ask whether an early release is possible. Each of those needs the landlord's agreement too, so ask for it in writing.",
+          'Do not sublet anyway. A sublet the landlord has not approved can put your own lease at risk, and you would be the one answering for it.',
+        ],
+      },
+      {
+        heading: 'Which roommates or co tenants have to agree too?',
+        paragraphs: [
+          "If your lease has more than one name on it, ask who else has to sign off. Student Legal Services says roommates may have to consent if the lease requires it, and a joint lease can make one person's plan everyone's business. Read the lease for words like all tenants, jointly, or each tenant, and ask the landlord how they treat a request from one of several names.",
+          'If you are subletting a single bedroom while your roommates stay, tell them first and get their yes in writing too, even where the lease does not demand it. A subtenant moves into your shared kitchen and your shared bathroom, and a roommate who was not asked can make the whole stay miserable.',
+          'Scams love this moment. The Ann Arbor Police Department has confirmed email scams aimed at students and landlords that ask to rent property, and Student Legal Services warns against renters who want to rent sight unseen. Never take a deposit from someone you cannot meet or video call.',
+          'Once the landlord and your roommates have said yes in writing, you can list your place free on Wroomly. The related guides below cover the full sublet walkthrough, when a lease takeover fits better, and how to sublet one room while roommates stay.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can my landlord refuse my sublet in Ann Arbor?',
+        answer:
+          "It depends on your lease, and refusing is often within the landlord's rights when the lease requires permission or bans subletting. If your lease says consent cannot be unreasonably withheld, ask for the reason in writing. Take a refusal you think is unfair to Student Legal Services or Michigan Legal Help.",
+      },
+      {
+        question: 'What if my lease does not mention subletting?',
+        answer:
+          'Do not treat silence as a yes. Ask your landlord in writing before anyone moves in, and keep the reply. Student Legal Services says you will usually need written consent, so asking costs you a short email and could save you a dispute over your own lease.',
+      },
+      {
+        question: 'Does the landlord get a say in who my subletter is?',
+        answer:
+          "Often yes. Many landlords want to approve the person who will live there, and some ask for the same kind of application a new tenant would fill out. Tell your landlord the subtenant's name and the dates when you ask, and get the approval for that person in writing.",
+      },
+      {
+        question: 'Am I still responsible for the lease after I sublet?',
+        answer:
+          'Yes. Student Legal Services says subletting does not release you from liability to your landlord. You stay the prime leaseholder, so rent that goes unpaid or damage the subtenant causes can come back to you. Pick a subtenant you trust and write the rules into a sublease.',
+      },
+    ],
+    links: [
+      { label: 'How to sublet your apartment at U of M', href: '/guides/how-to-sublet-your-apartment-at-university-of-michigan' },
+      { label: 'Sublet vs relet vs lease takeover', href: '/guides/sublet-vs-relet-lease-takeover' },
+      { label: 'Sublet your room with roommates staying', href: '/guides/sublet-your-room-with-roommates-staying' },
+      { label: 'Individual lease vs joint lease', href: '/guides/individual-lease-vs-joint-lease-ann-arbor' },
+      { label: 'List your place free', href: '/list-place' },
+      { label: 'University of Michigan Student Legal Services: tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
+      { label: "Michigan Legal Help: housing and tenant's rights topics", href: 'https://michiganlegalhelp.org/self-help-tools/housing' },
+    ],
+  },
 ]
 
 export function getGuide(slug: string): Guide | undefined {
