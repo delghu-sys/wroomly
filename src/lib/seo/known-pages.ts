@@ -49,6 +49,9 @@ export const GUIDE_SLUGS: readonly string[] = [
   'sublet-your-room-with-roommates-staying',
   'cost-of-living-ann-arbor-student',
   'fall-semester-sublet-ann-arbor',
+  'how-to-write-a-sublet-listing-umich',
+  'landlord-permission-to-sublet-ann-arbor',
+  'sublease-agreement-checklist-ann-arbor',
 ]
 
 /** The live rent data page is its own route, not part of the GUIDES data. */
