@@ -3257,6 +3257,116 @@ export const GUIDES: Guide[] = [
       { label: "Michigan Legal Help: housing and tenant's rights topics", href: 'https://michiganlegalhelp.org/self-help-tools/housing' },
     ],
   },
+  {
+    slug: 'sublease-agreement-checklist-ann-arbor',
+    title: 'What goes in a sublease agreement for an Ann Arbor room or apartment',
+    seoTitle: 'Sublease Agreement Checklist for Ann Arbor',
+    description:
+      'A clause by clause checklist for an Ann Arbor sublease: parties, dates, rent, deposit, utilities, house rules, keys and move in photos. Fill it in before you sign.',
+    excerpt:
+      'Put the sublet in writing. Use the clause table to fill in parties, dates, money, house rules, keys and condition photos before anyone moves in.',
+    published: '2026-12-11',
+    updated: '2026-12-11',
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: 'Why put a sublease in writing at all?',
+        paragraphs: [
+          'Because a written sublease is the set of house rules both of you can point to later. A handshake, a text thread and a Venmo note will not settle an argument about who owed what in April. A single signed page will.',
+          "University of Michigan Student Legal Services tells students to sign a sublease agreement with the subtenant and keep a copy. It also says your landlord's written consent is usually required first, so get that before you sign anything with your subtenant.",
+          "A sublease also does not move you out of the picture. Student Legal Services says subletting does not release you from liability to your landlord, and you stay the prime leaseholder. If your subtenant stops paying or damages the place, your landlord looks to you. The agreement is how you protect yourself.",
+        ],
+      },
+      {
+        heading: 'Who and what is the agreement about?',
+        paragraphs: [
+          "Start with the basics, and write them out in full: your name, your subtenant's name, the address of the unit, and the exact room if you are subletting only one bedroom. Add a permanent address and a phone number or email for both of you. Student Legal Services recommends recording a permanent address for your subtenant and asking for references, so do both.",
+          'Then attach your original lease. Student Legal Services says to give your subtenant a copy of your lease because it binds them too. If the sublease and the lease ever seem to disagree, the lease is the document your landlord will read.',
+          'Dates come next. The sublease should end on or before your own lease does, and Student Legal Services tells you to check the original lease to be sure. Write a start date, an end date, and what happens if either one moves.',
+        ],
+      },
+      {
+        heading: 'Which money terms have to be spelled out?',
+        paragraphs: [
+          "Spell out every dollar and every due date, and leave nothing to 'we'll figure it out.'",
+          'Student Legal Services also says to collect the deposit and the first rental payment before the subtenant moves in or gets the keys. Put that order in the agreement so nobody is surprised at the door.',
+        ],
+        bullets: [
+          'Rent: the total rent for the sublet, how much is due each month, and the day it is due.',
+          'How it is paid: the method, and who gets a receipt. A payment that leaves a record is worth more than cash in an envelope.',
+          'Deposit: how much, who holds it, and when it comes back. Student Legal Services says to collect a security deposit from your subtenant and notes a legal limit on how large it can be, so ask them before you pick a number.',
+          'Utilities: which ones the subtenant pays, which stay with you, and how a shared bill gets split.',
+          'Fees: any re-let or administrative fee your landlord charges, and who covers it.',
+        ],
+      },
+      {
+        heading: 'Which house rules and original lease terms go in?',
+        paragraphs: [
+          "Anything that would cause a fight in a shared kitchen belongs in writing: guests and overnight stays, quiet hours, smoking, pets, parking, and who cleans what in shared spaces. If you are subletting a room while roommates stay, tell them what is in the agreement before you sign it. Student Legal Services notes that your lease may require your roommates' consent to the sublease, so ask them early.",
+          'Then point back to the lease. A short line saying the subtenant has read the attached lease and agrees to follow it does a lot of work, because the lease is binding on the subtenant.',
+          'Use the clause table below as a fill in sheet. Print it, fill in the blanks, and then use a full sublease form for the real contract. This table is a checklist, not a contract, and it cannot tell you whether any clause is enforceable.',
+        ],
+        table: {
+          caption: 'Clause by clause: what it is for, what to write in, and who confirms it',
+          columns: ['Clause', 'Why it is there', 'Fill in', 'Who confirms'],
+          rows: [
+            ['Parties and place', 'Names who is bound and which room or unit', 'Both full names, the address, the room', 'You and the subletter'],
+            ['Dates', 'Keeps the sublease inside your own lease', 'Start date, end date', 'You, then the landlord'],
+            ['Rent and due date', 'Stops arguments about what was agreed', 'Total rent, monthly amount, due day, payment method', 'You and the subletter'],
+            ['Deposit and who holds it', "Shows where the subletter's money is", 'Amount, who holds it, when it returns', 'You and the subletter'],
+            ['Utilities', 'Prevents a surprise bill', 'Which ones, who pays, how a split works', 'You and the subletter'],
+            ['Attached original lease', 'The subletter is bound by it too', 'A copy handed over and noted', 'You and the subletter'],
+            ['House rules', 'Sets guests, quiet hours, shared spaces', 'The rules you agreed on', 'You, roommates and the subletter'],
+            ['Keys', 'Records who has access and when', 'Number of keys, handover date, return date', 'You and the subletter'],
+            ['Condition photos', 'Shows what the place looked like at move in', 'Date of photos, who has copies', 'You and the subletter'],
+            ['Early exit and notice', 'Says what happens if plans change', 'How much notice, how the deposit is handled', 'You, the subletter and the landlord'],
+            ['Landlord consent', 'Shows your landlord said yes in writing', 'The date and the form of the approval', 'The landlord'],
+          ],
+        },
+      },
+      {
+        heading: 'How do you document the handover and the move out?',
+        paragraphs: [
+          'Do a walk through together before the subtenant moves in. Student Legal Services says to walk through the apartment with your subtenant and record the condition with pictures or video. It also says to have the subtenant complete an inventory checklist before move in and to keep a copy. Student Legal Services links a sample sublease agreement and an inventory checklist from its subletting tips page, so you do not have to start from a blank page.',
+          'Date the photos and keep them somewhere you can both reach. Walk through again when the subtenant moves out and compare. That is the moment a scratched floor either has a history or becomes an argument.',
+          'Keys follow the paperwork. Hand them over once the agreement is signed, the deposit is in, and the first rent payment has landed.',
+          'Before any of this, be careful about who you sign with. The Ann Arbor Police Department has confirmed scams aimed at students and landlords that start with an email from someone who wants to rent sight unseen. If you cannot meet or video call the person, do not take a deposit.',
+          'Before you sign, take the draft to Student Legal Services, which helps University of Michigan students with lease questions, or browse tenant topics on Michigan Legal Help. Once your landlord has said yes in writing and the agreement is signed, you can list your place free on Wroomly.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do I need a written sublease for a room in Ann Arbor?',
+        answer:
+          "Yes, put it in writing. Student Legal Services advises signing a sublease agreement with your subtenant and keeping a copy, even for one room. Your landlord's written consent is usually needed too. A written agreement is the record you will both want if rent, dates or damage are ever questioned.",
+      },
+      {
+        question: 'Where can I find a sublease template for UMich housing?',
+        answer:
+          'Student Legal Services links a sample sublease agreement and an inventory checklist from its subletting tips page. Use them as a starting point, check your own lease against them, and ask Student Legal Services to look over your version before you sign.',
+      },
+      {
+        question: 'Should my landlord sign the sublease too?',
+        answer:
+          "Get the landlord's approval in writing before you sign with your subtenant. Student Legal Services says written consent is usually required. Whether the landlord also signs the sublease depends on your lease and your landlord, so ask them directly and keep the reply with your paperwork.",
+      },
+      {
+        question: "Who holds the subletter's deposit?",
+        answer:
+          'Usually you do, as the person on the lease, and Student Legal Services says to collect it before the subtenant gets the keys. Write down the amount, who holds it, and when it comes back. Ask Student Legal Services before you set the amount, because the law limits it.',
+      },
+    ],
+    links: [
+      { label: 'Security deposits on Ann Arbor sublets', href: '/guides/security-deposits-ann-arbor-sublets' },
+      { label: 'How to price your sublet', href: '/guides/how-to-price-your-sublet' },
+      { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
+      { label: 'Sublet vs relet vs lease takeover', href: '/guides/sublet-vs-relet-lease-takeover' },
+      { label: 'List your place free', href: '/list-place' },
+      { label: 'University of Michigan Student Legal Services: tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
+      { label: "Michigan Legal Help: housing and tenant's rights topics", href: 'https://michiganlegalhelp.org/self-help-tools/housing' },
+    ],
+  },
 ]
 
 export function getGuide(slug: string): Guide | undefined {
