@@ -18,10 +18,10 @@ import {
   formatCents,
   formatDateRange,
   getListingImageUrl,
-  isNewListing,
 } from '@/lib/utils/listing'
 import { FavoriteButton } from './FavoriteButton'
 import { CardGallery } from './CardGallery'
+import { NewBadge } from './NewBadge'
 import { TiltCard } from '@/components/home/TiltCard'
 import { BrandChip } from '@/components/brand/BrandChip'
 import { VerifiedBadge } from '@/components/users/VerifiedBadge'
@@ -92,11 +92,7 @@ export function BrandListingCard({
             {/* Type chip — top-left (+ honest "New" for ≤72h listings) */}
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
               <BrandChip variant="ghost">Sublet</BrandChip>
-              {isNewListing(listing.created_at) && (
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-maize-bright text-navy-deep">
-                  New
-                </span>
-              )}
+              <NewBadge createdAt={listing.created_at} />
             </div>
 
             {/* Bottom-left chip row: source provenance + feature micro-chips

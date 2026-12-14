@@ -31,7 +31,7 @@ export function formatDateRange(from: string, to: string): string {
  */
 export const NEW_LISTING_WINDOW_MS = 72 * 60 * 60 * 1000
 
-export function isNewListing(createdAt: string, now: Date = new Date()): boolean {
+export function isNewListing(createdAt: string, now: Date): boolean {
   const created = new Date(createdAt).getTime()
   if (!Number.isFinite(created)) return false
   return now.getTime() - created <= NEW_LISTING_WINDOW_MS && created <= now.getTime()
