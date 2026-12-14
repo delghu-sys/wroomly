@@ -24,6 +24,7 @@ test('isNewListing: false for future timestamps (clock skew never fabricates a b
 })
 
 test('isNewListing: false for garbage input', () => {
-  assert.equal(isNewListing('not-a-date'), false)
-  assert.equal(isNewListing(''), false)
+  const now = new Date('2026-07-04T12:00:00Z')
+  assert.equal(isNewListing('not-a-date', now), false)
+  assert.equal(isNewListing('', now), false)
 })
