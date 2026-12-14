@@ -2557,20 +2557,21 @@ export const GUIDES: Guide[] = [
   {
     slug: 'sublet-your-room-with-roommates-staying',
     title: 'How to sublet your room when your roommates are staying',
-    seoTitle: 'How to Sublet Your Room With Roommates',
+    seoTitle: 'Sublet Your Room While Roommates Stay (Ann Arbor)',
     description:
-      'Subletting your room while roommates stay is a household decision. Check your lease, agree on money and house rules, then list. Includes a roommate agreement checklist.',
+      'Sublet your room while roommates stay: get landlord approval in writing, bring them in, screen fairly, sign a sublease. Roommate checklist included.',
     excerpt:
-      'Your roommates will live with whoever takes your room. Here is the order that works: lease and landlord first, roommates second, a fair pick, and a written checklist before move in.',
+      'Your roommates will live with whoever takes your room. Here is the order that works: landlord and lease first, roommates second, a fair pick, and a written checklist before move in.',
     published: '2026-11-04',
-    updated: '2026-11-04',
-    readingMinutes: 6,
+    updated: '2026-12-14',
+    readingMinutes: 7,
     sections: [
       {
-        heading: 'What do your lease and your landlord say about subletting a room?',
+        heading: 'Can you sublet your room while your roommates stay?',
         paragraphs: [
-          'Start with the paper, not the roommates. Pull up your lease and look for the subletting or assignment clause, then ask your landlord or the leasing office how they handle a sublet of one room in a shared unit. Some leases need written approval, some charge a re-let fee, and a few prohibit subletting outright.',
-          'Roommates are a separate question from the landlord. Whether your roommates have a formal say depends on how the lease is written, so read it and ask. If you are not sure what a clause means, ask the landlord, and talk to a lawyer for anything beyond that. Wroomly does not give legal advice, and nothing in this guide tells you what your lease means.',
+          "Usually yes, if the lease and the landlord allow it. Get the landlord's approval in writing, bring your roommates in before you list, pick a subletter on a short list you all agreed on, and sign a written sublease. You stay responsible to your landlord the whole time.",
+          'Start with the paper, not the roommates. Pull up your lease and look for the subletting or assignment clause, then ask your landlord or the leasing office how they handle a sublet of one room in a shared unit. Some leases need written approval, some charge a re-let fee, and a few prohibit subletting outright. Some landlords also put a subletter through the same screening a regular tenant gets, so ask about that now.',
+          "Roommates are a separate question from the landlord. U-M Student Legal Services notes that your lease may require your roommates' consent, so read the lease and ask. If you are not sure what a clause means, ask the landlord, and talk to a lawyer for anything beyond that. Wroomly does not give legal advice, and nothing in this guide tells you what your lease means.",
           'Michigan has a state law on rental agreements, the Truth in Renting Act. It is linked at the bottom as a reference. Read it yourself or ask someone qualified, because a summary here would not be safe to lean on.',
           'Whatever the answers are, get them in writing before you list. An email from the landlord is better than a memory of a hallway chat.',
         ],
@@ -2580,6 +2581,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           'Treat it as a household decision, because it is one. Your roommates will share a kitchen, a bathroom and a thermostat with whoever takes your room. Tell them first, before the listing goes up and before anyone has toured.',
           "The U-M Dean of Students page on finding housing and roommates tells students to get the landlord and roommates to agree to a sublease in writing, and to never rely on a handshake. It also points to a sublease contract template on the university's off campus housing site. Wroomly is independent and not run by the university, so use that page for the current template.",
+          'On a joint lease, everyone signed for the whole rent, so a subletter who stops paying is a problem for the whole apartment, not just you. Not sure which kind you signed? The lease says, and the guide on individual and joint leases explains the difference.',
           'In that first conversation, cover four things: your dates, what you plan to charge, how you want to pick someone, and what is a dealbreaker for them. Ask what they want. Do not announce what you decided.',
         ],
       },
@@ -2588,8 +2590,8 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           'Decide the split before you meet anyone, so there are no surprises later. Your rent is a number you know. What the subletter pays is a separate number, and the how to price your sublet guide walks through setting it. Rent figures change week to week, so check the live Ann Arbor rent page rather than a number from a blog.',
           "Utilities are where roommate sublets go sideways. List every shared bill: electric, gas, water, internet, trash. For each one, decide whether it is split evenly, included in the subletter's rent, or billed by actual use, and who is the name on the account. Tell prospective subletters which bills are on top of rent so they can budget.",
-          'The deposit has two layers. Your landlord may hold a deposit in your name already, and you may want a separate deposit from your subletter to cover damage or a missed payment. Write down the amount, who holds it and when it goes back. Put payments through a trackable method and never send money before seeing the room, as the how to pay for a sublet safely guide explains.',
-          'Remember that you commonly stay on the lease. If the subletter stops paying, your name is still the one the landlord knows, so ask your landlord what their process is and put your plan for that in writing too.',
+          "The deposit has two layers. Your landlord may hold a deposit in your name already, and you may want a separate deposit from your subletter to cover damage or a missed payment. U-M Student Legal Services says a subtenant's deposit cannot be more than one and a half times their monthly rent, and that you should collect it with the first rent payment before move in. Write down the amount, who holds it and when it goes back.",
+          'Put payments through a trackable method and never send or accept money before seeing the room, as the how to pay for a sublet safely guide explains.',
         ],
       },
       {
@@ -2598,13 +2600,21 @@ export const GUIDES: Guide[] = [
           'Pick by the things that affect the household: dates, rent, references and house rules. Agree on that short list with your roommates before you read a single message, and use the same list for every candidate.',
           'Keep it fair: never choose, screen or turn someone down based on race, religion, sex, family status, disability, national origin or any other protected class. Do not word a listing that way either. If a question is not about dates, money, references or house rules, leave it out.',
           'A good process is simple. Ask each candidate for their dates and a reference, hold a short video call or meet in public, and then let your roommates meet the top choice before you commit. Your roommates can say they are comfortable or not, and they can raise house rule concerns. Ask your landlord whether they run their own approval on top of yours.',
-          'Verified UMich students on Wroomly carry a blue check, which shows a student verified with their university email. It is a trust signal and not a guarantee, so still check references and see the place in person.',
+          'Verified UMich students on Wroomly carry a blue check, which shows a student verified with their university email. It is a trust signal and not a guarantee, so still check references and see the place in person. Student housing attracts scammers, so the guide on avoiding sublet scams is worth a read before you reply to anyone.',
+        ],
+      },
+      {
+        heading: 'What stays your responsibility after someone moves in?',
+        paragraphs: [
+          'More than most people expect. U-M Student Legal Services says subleasing does not release you from liability to the landlord for the acts of your subtenant. If the subletter stops paying or damages the place, the landlord still looks to you, and on a joint lease your roommates feel it too.',
+          'So make a plan before move in. Ask your landlord what their process is when a subtenant misses rent, and write down who your subletter contacts for money, repairs and house issues. Ask your own renters insurance company whether your policy still covers your belongings and your liability while someone else lives in your room, and ask the subletter to carry their own policy.',
+          'Take dated photos of the room at move in and again at move out. They make the deposit conversation short.',
         ],
       },
       {
         heading: 'What goes in writing before move in?',
         paragraphs: [
-          'Write it down while everyone is still friendly. A one page roommate agreement with the subletter, signed by you and your roommates, beats a group chat nobody can find in March. Use the checklist below as a starting point and adjust it to your house.',
+          'Write it down while everyone is still friendly. A written sublease with your subletter, plus a one page roommate agreement signed by you and your roommates, beats a group chat nobody can find in March. Student Legal Services says the sublease should state the total rent, how it is paid, and the start and end dates, with the end on or before your own lease ends, and that your subletter should get a copy of your lease. Use the checklist below as a starting point and adjust it to your house.',
           "This checklist is a planning aid and not a legal form. For the sublease itself, use the landlord's form or the university's template, and read your own lease.",
           'List your room free on Wroomly once your roommates and landlord are on board.',
         ],
@@ -2617,6 +2627,11 @@ export const GUIDES: Guide[] = [
             'Write down',
           ],
           rows: [
+            [
+              'Which spaces the subletter uses',
+              'Their bedroom, the shared kitchen and bathroom, storage, parking, the common room',
+              'The rooms and areas the subletter can use, and any that are off limits',
+            ],
             [
               'Shared cost split',
               'Which bills are shared, who holds each account, how the subletter pays their part',
@@ -2638,6 +2653,11 @@ export const GUIDES: Guide[] = [
               "One named person for money, one for the house, and the landlord's contact",
             ],
             [
+              'Insurance',
+              'Whether you and the subletter each carry a renters policy that fits the arrangement',
+              'Who carries what, confirmed with each insurer',
+            ],
+            [
               'Move out walkthrough',
               'Condition of the room at move in and move out, who walks through, when',
               'Dated photos at both ends and the day of the walkthrough',
@@ -2648,9 +2668,19 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       {
+        question: 'Can I sublet my room if my roommates are staying?',
+        answer:
+          "Usually, if your lease and landlord allow it. Get the landlord's approval in writing, tell your roommates before you list, and sign a written sublease with the subletter. Some leases prohibit subletting outright, so read yours first.",
+      },
+      {
         question: 'Do my roommates have to agree to my sublet?',
         answer:
-          'It depends on your lease and your landlord, so read the lease and ask the landlord. Even where roommates have no formal say, they share the home with your subletter, so tell them first. The U-M Dean of Students page suggests getting landlord and roommate agreement in writing.',
+          "It depends on your lease and your landlord, so read the lease and ask the landlord. U-M Student Legal Services notes the lease may require your roommates' consent. Even where roommates have no formal say, they share the home with your subletter, so tell them first and get agreement in writing.",
+      },
+      {
+        question: 'Am I still responsible if my subletter stops paying or damages the room?',
+        answer:
+          'Commonly, yes. U-M Student Legal Services says subleasing does not release you from liability to the landlord for the acts of your subtenant. Ask your landlord what their process is before it happens, keep a written agreement, track every payment, and hold a deposit if you agreed to one.',
       },
       {
         question: 'Who pays utilities when I sublet my room?',
@@ -2663,9 +2693,9 @@ export const GUIDES: Guide[] = [
           'Yes, and it usually goes better when they do. Agree on a short list first: dates, rent, references and house rules. Use it for every candidate, then let your roommates meet the top choice. Never choose anyone based on a protected class such as race, religion, sex or disability.',
       },
       {
-        question: 'What if my subletter stops paying?',
+        question: 'Do I need renters insurance when I sublet?',
         answer:
-          'You commonly remain the tenant the landlord knows, so ask your landlord what their process is before it happens. Keep a written agreement with the subletter, track every payment, and hold a deposit if you agreed to one. For anything about your rights, ask a lawyer.',
+          'Ask your insurance company whether your policy still covers your belongings and your liability while someone else lives in your room, and ask your subletter to carry their own policy. Policies differ, so get the answer from the insurer rather than assuming.',
       },
     ],
     links: [
@@ -2673,8 +2703,11 @@ export const GUIDES: Guide[] = [
       { label: 'How to price your sublet', href: '/guides/how-to-price-your-sublet' },
       { label: 'Sublet vs relet vs lease takeover', href: '/guides/sublet-vs-relet-lease-takeover' },
       { label: 'Roommate agreement checklist', href: '/guides/roommate-agreement-checklist-off-campus' },
+      { label: 'Individual vs joint leases', href: '/guides/individual-lease-vs-joint-lease-ann-arbor' },
+      { label: 'How to avoid sublet scams', href: '/guides/how-to-avoid-sublet-scams-ann-arbor' },
       { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
       { label: 'List your room free', href: '/list-place' },
+      { label: 'U-M Student Legal Services tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
       { label: 'U-M Dean of Students: finding housing and roommates', href: 'https://deanofstudents.umich.edu/student-programs/beyond-the-diag/finding-housing-roommates/' },
       { label: 'Michigan Truth in Renting Act (reference)', href: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-454-of-1978' },
     ],
