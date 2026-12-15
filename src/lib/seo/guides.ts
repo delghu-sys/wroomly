@@ -2076,25 +2076,26 @@ export const GUIDES: Guide[] = [
   {
     slug: 'sublet-apartment-while-studying-abroad',
     title: 'How to sublet your Ann Arbor apartment while you study abroad',
-    seoTitle: 'Sublet Your Apartment While Studying Abroad',
+    seoTitle: 'How to Sublet While Studying Abroad (Ann Arbor)',
     description:
-      'How to sublet your apartment while studying abroad: a countdown from three months before you leave to the return handover, with who holds each task.',
+      'Sublet your apartment while studying abroad: get written landlord consent, tell roommates, screen your subletter, and plan for staying liable. Checklist inside.',
     excerpt:
-      'A semester abroad is a fixed gap with a known return date. Here is the checklist for subletting your Ann Arbor place, from the lease check to the key handover.',
+      'A semester abroad is a fixed gap with a known return date. Here is the checklist for subletting your Ann Arbor place, from the lease check to the key handover, and what stays your responsibility.',
     published: '2026-11-03',
-    updated: '2026-11-03',
-    readingMinutes: 7,
+    updated: '2026-12-15',
+    readingMinutes: 8,
     sections: [
       {
         heading: 'Can you sublet your place while you are abroad?',
         paragraphs: [
-          'Usually, yes, if your landlord and your roommates agree. A semester abroad is the easiest sublet to plan, because you know the day you leave and the day you come back. It is also the easiest to leave half done, because you will be on another continent when something goes wrong.',
-          "Most Ann Arbor leases allow subletting but require written landlord approval, and some charge a small re-let fee. A few prohibit it outright. If yours does, ask the landlord whether they will make an exception for a semester abroad, and get the answer in writing. The university's Dean of Students office gives the same advice for any sublease: make sure your landlord and roommates agree in writing.",
+          "Usually, yes. Get your landlord's written consent, tell your roommates your dates, sign a written sublease with someone you have met, and stay reachable while you are away. You stay responsible to your landlord the whole time, so who you pick matters more than what they offer to pay.",
+          'A semester abroad is the easiest sublet to plan, because you know the day you leave and the day you come back. It is also the easiest to leave half done, because you will be on another continent when something goes wrong.',
+          "Most Ann Arbor leases allow subletting but require written landlord approval, and some charge a small re-let fee. A few prohibit it outright. If yours does, ask the landlord whether they will make an exception for a semester abroad, and get the answer in writing. U-M Student Legal Services and the Dean of Students office say the same thing: the landlord, and often your roommates, have to agree before you sublet.",
           'Work backwards from your departure date. The checklist below puts the whole job on a calendar and shows who holds each task.',
         ],
       },
       {
-        heading: 'What do you need to check before you list it?',
+        heading: 'What do you need to do, and when?',
         paragraphs: [
           'Start three months before you leave. Winter semester sublets post mostly in November and early December, so a student heading out in January is already on the clock by fall.',
           'Here is the countdown, with the person who holds each task:',
@@ -2134,7 +2135,12 @@ export const GUIDES: Guide[] = [
             ],
             [
               'One month out',
-              'Sign a written sublease, send a copy to the landlord, and agree how rent and deposit move',
+              'Sign a written sublease that ends on or before your own lease does, and send a copy to the landlord',
+              'You and subletter',
+            ],
+            [
+              'One month out',
+              'Collect the deposit and first rent payment before any keys change hands',
               'You and subletter',
             ],
             [
@@ -2173,14 +2179,22 @@ export const GUIDES: Guide[] = [
       {
         heading: 'What should the lease and the sublease say?',
         paragraphs: [
-          'Your lease is the document to read, not a summary of one. Leases commonly say whether subletting is allowed, whether the landlord must approve it in writing, and whether you stay on the hook for rent and damage while someone else lives there. Plenty of leases say you do, and the person on the lease is the one the landlord calls. If a clause is unclear, ask your landlord, or ask the city or a lawyer if the stakes are high. This guide describes what leases commonly say. It is not legal advice.',
-          "Put the money terms in writing too. The Dean of Students office says to put exactly how rent and utilities will be split in writing and to use the official sublease contract template on the university's off campus housing site.",
+          'Your lease is the document to read, not a summary of one. Leases commonly say whether subletting is allowed, whether the landlord must approve it in writing, and whether you stay on the hook for rent and damage while someone else lives there. If a clause is unclear, ask your landlord, or ask the city or a lawyer if the stakes are high. This guide describes what leases commonly say. It is not legal advice.',
+          "The Dean of Students office adds that you should write down exactly how rent and utilities are split, and use the official sublease template on the university's off campus housing site.",
+          'U-M Student Legal Services lists what a written sublease should carry. Put these in yours:',
+        ],
+        bullets: [
+          'The total rent and how it will be paid',
+          'The start and end dates, with the end on or before the end of your own lease',
+          'A permanent address for your subletter, and references you have actually called',
+          'A copy of your lease handed to the subletter, since it binds them too',
         ],
       },
       {
-        heading: 'Who handles problems while you are away?',
+        heading: 'Who stays responsible while you are away?',
         paragraphs: [
-          'Decide this before you board the plane, because a leaking sink does not wait for your time zone. Four people each have a job:',
+          'You do. Student Legal Services puts it plainly: subleasing does not release you from liability to the landlord for what your subletter does. If they damage the apartment or miss rent, the landlord still looks to you, because you are the person on the lease. That is why a semester abroad is a trust exercise as much as a housing one.',
+          'Decide who handles what before you board the plane, because a leaking sink does not wait for your time zone. Four people each have a job:',
         ],
         bullets: [
           'You: stay reachable. Pick a messaging app, tell your subletter when you are awake, and check it daily.',
@@ -2192,16 +2206,16 @@ export const GUIDES: Guide[] = [
       {
         heading: 'How should money move?',
         paragraphs: [
-          'Write the plan down in one message that all four of you can see. If rent stops or a repair is ignored, that message is the first thing you will want. Money is where the plan breaks most often. Pick one payment method that leaves a record, agree on the due date, and set a reminder for that date.',
-          'Never take payment by wire transfer, gift card or cryptocurrency: the FTC says these work like cash and are usually very hard to get back. Payment apps are not much safer with someone you have not met, and the FTC explains how to act fast if something goes wrong.',
+          'Money is where the plan breaks most often. Pick one payment method that leaves a record, agree on the due date, and set a reminder for that date. Our guide to paying for a sublet safely covers the options.',
+          'Never take payment by wire transfer, gift card or cryptocurrency. The FTC says sending money that way is like sending cash: once it is gone, you probably cannot get it back. It also lists insisting on those methods as a sign of a scam. If you are working out what to charge, our guide to pricing your sublet starts from the live rent data.',
         ],
       },
       {
         heading: 'Should you sublet to someone you have not met?',
         paragraphs: [
           'Not yet. Meet the person, in person if they are in town and on a live video call if they are not. Ask for a reference you can actually call, and see if your roommates would be fine living with them. The same screening that works on a stranger works on a friend of a friend, so do it for both.',
-          "The university's Dean of Students office puts one rule bluntly: never send money before seeing the property in person. It is written for renters, and the flip side is just as true. Do not hand over keys to a person you have not met, and do not accept a deposit from someone who cannot show who they are.",
-          "If a stranger offers to pay the full semester up front by a cashier's check or a wire, stop. The FTC lists wire transfers, gift cards and cryptocurrency as major scam signals. On Wroomly, students who sign in with their umich Google account carry a blue check. That tells you a university Google login was used, and nothing more, so you still meet them and still put it in writing.",
+          'Student Legal Services warns that the Ann Arbor Police Department has confirmed scams aimed at students and landlords, where someone emails to rent a place sight unseen. The Dean of Students office puts one rule bluntly: never send money before seeing the property in person. It is written for renters, and the flip side is just as true. Do not hand over keys to a person you have not met, and do not accept a deposit from someone who cannot show who they are.',
+          'On Wroomly, students who sign in with their umich Google account carry a blue check. That tells you a university Google login was used, and nothing more, so you still meet them and still put it in writing.',
         ],
       },
       {
@@ -2213,15 +2227,21 @@ export const GUIDES: Guide[] = [
           'Take with you: passport and documents, anything you would be upset to lose, and anything with sentimental value.',
           "Lock up or store: valuables, a bike, and anything too bulky to carry. A locked closet, a roommate's offer to hold something, or a storage unit all work, as long as the subletter knows what is off limits.",
           'Leave in the room: the bed, desk and basic furniture, and kitchen items you are fine sharing.',
-          'Photograph first: take timestamped photos of every wall, appliance and piece of furniture before the subletter arrives.',
+          'Photograph first: take timestamped photos or a video of every wall, appliance and piece of furniture before the subletter arrives, and have them fill out an inventory checklist.',
         ],
       },
       {
         heading: 'What about the deposit and the shared stuff?',
         paragraphs: [
-          'Check your renters insurance policy for what it covers when someone else lives in your room. Some policies treat a subletter differently, so ask your insurer, and ask whether the subletter should have their own policy.',
+          'Check your renters insurance policy for what it covers when someone else lives in your room, and for what it covers while you are in another country. Policies differ, so ask your insurer, and ask whether the subletter should have their own policy.',
+          'The security deposit is the piece people forget until the end. Your landlord holds the deposit on the lease, and that usually does not change because you sublet. Student Legal Services says you can collect a separate deposit from your subletter, that it cannot be more than one and a half times their monthly rent, and that you should collect it and the first rent payment before they get the keys. Write the amount and what it covers into the sublease. Our security deposits guide goes further on how deposits work on a sublet.',
           'Write a short list of the shared stuff: wifi password, trash and recycling days, how the heat works and who pays for what. It saves ten messages a week. Winter is the hard part, so tell the subletter whose job it is to clear the sidewalk and where to park overnight.',
-          'The security deposit is the piece people forget until the end. Your landlord holds the deposit on the lease, and that usually does not change because you sublet. Decide with your subletter whether they pay you a separate deposit, how big it is, and what it covers, and write it into the sublease. The photos you took before they arrived are what settle the question on return day.',
+        ],
+      },
+      {
+        heading: 'Is there an alternative to subletting?',
+        paragraphs: [
+          'Sometimes. If your lease prohibits subletting, or you would rather not carry the liability, ask your landlord whether they will let you transfer the lease or sign a shorter one. Both are different arrangements from a sublet, because the landlord deals with the new person directly. Our guide to subletting versus relet and lease takeover sorts out the vocabulary. If you are a grad student or an international student, check the lease end date against your program dates before you commit to either.',
         ],
       },
       {
@@ -2248,7 +2268,17 @@ export const GUIDES: Guide[] = [
       {
         question: 'Do I stay responsible for the lease while I am away?',
         answer:
-          'Commonly, yes. Many leases keep the original tenant on the hook for rent and damage even when a subletter lives there, so the landlord still looks to you. Check what your lease says, ask your landlord to confirm in writing, and ask a lawyer if the stakes are high.',
+          'Yes, in most cases. U-M Student Legal Services says subleasing does not release you from liability to the landlord for what your subletter does. If they damage the unit or miss rent, the landlord holds you responsible. Check your own lease, and ask a lawyer if the stakes are high.',
+      },
+      {
+        question: 'How early should I start looking for a subletter?',
+        answer:
+          'About three months before you leave. Winter semester sublets post mostly in November and early December, so a January departure means starting in the fall. Ask your landlord about their process first, because the written approval can take time and you should not list before you have it.',
+      },
+      {
+        question: 'How much deposit can I take from my subletter?',
+        answer:
+          "U-M Student Legal Services says the deposit cannot be more than one and a half times the subletter's monthly rent. Collect it, and the first rent payment, before they receive the keys. Write the amount and what it covers into the sublease, and keep photos from before they move in.",
       },
       {
         question: 'Who should I leave in charge of my sublet while I am abroad?',
@@ -2266,11 +2296,14 @@ export const GUIDES: Guide[] = [
       { label: 'How to sublet at U-M', href: '/guides/how-to-sublet-your-apartment-at-university-of-michigan' },
       { label: 'Avoiding sublet scams', href: '/guides/how-to-avoid-sublet-scams-ann-arbor' },
       { label: 'Security deposits on sublets', href: '/guides/security-deposits-ann-arbor-sublets' },
+      { label: 'How to pay for a sublet safely', href: '/guides/how-to-pay-for-a-sublet-safely' },
+      { label: 'How to price your sublet', href: '/guides/how-to-price-your-sublet' },
+      { label: 'Sublet vs relet vs lease takeover', href: '/guides/sublet-vs-relet-lease-takeover' },
       { label: 'List your place free', href: '/list-place' },
       { label: 'Browse current sublets', href: '/listings' },
+      { label: 'U-M Student Legal Services tips on subletting', href: 'https://studentlegalservices.umich.edu/article/tips-subletting' },
       { label: 'Dean of Students on finding housing and subleases', href: 'https://deanofstudents.umich.edu/student-programs/beyond-the-diag/finding-housing-roommates/' },
       { label: 'FTC guide to rental listing scams', href: 'https://consumer.ftc.gov/articles/rental-listing-scams' },
-      { label: 'FTC advice on payment app scams', href: 'https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one' },
     ],
   },
   {
